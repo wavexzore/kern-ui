@@ -1,0 +1,19 @@
+# Overlays and toast
+
+Modal has fixed head/foot; busy only blocks the mask; toast max 3.
+
+## Rules
+
+1. Use `src/kern` components and tokens only.
+2. Pages contain no hex, native tables, buttons or dialogs.
+3. Change registry and docs before implementation.
+
+## Example
+
+<Demo id="modal/basic" />
+
+## Checks
+
+- `npm run check:kern`
+- `npm run test`
+- `npx playwright test --grep a11y`

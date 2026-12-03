@@ -1,0 +1,11 @@
+@layer base, components;
+@import './styles/tokens.css';
+@import './kern/kern.css';
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body, #root { min-height: 100%; }
+  body { margin: 0; background: var(--screen); color: var(--ink); font-family: var(--sans); font-size: var(--font-body); line-height: 1.55; }
+  a { color: inherit; }
+  ::selection { background: var(--selection); }
+}

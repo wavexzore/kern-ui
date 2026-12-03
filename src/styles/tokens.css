@@ -1,0 +1,19 @@
+:root {
+  --bg:#fff; --screen:#fafafa; --card:#fff; --well:#f4f4f4; --side:#fafafa;
+  --line:#e7e7e7; --line-strong:#d4d4d4;
+  --ink:#171717; --ink-strong:#0a0a0a; --ink-2:#454545; --ink-3:#6b6b6b;
+  --accent:#0a0a0a; --accent-soft:#f2f2f2;
+  --danger:#0a0a0a; --warning:#3a3a3a; --info:#6b6b6b;
+  --signal:#b23a22; --on-signal:#fff; --threshold:#a16207; --row-selected:#f1f1f1;
+  --focus-ring:#0a0a0a; --selection:#dcdcdc; --on-accent:#fff;
+  --sans:"SF Pro Text",-apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC",system-ui,sans-serif;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",serif;
+  --mono:"SF Mono","JetBrains Mono","Menlo","Consolas",monospace;
+  --font-2xs:9.5px; --font-xs:10.5px; --font-sm:11px; --font-meta:12.5px; --font-md:13.5px;
+  --font-body:14.5px; --font-panel:18.5px; --font-dialog:22px; --font-h1:35px;
+  --size-control:34px; --size-control-sm:28px; --size-control-lg:40px; --size-row:52px; --size-head:38px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-8:32px;
+  --radius:0; --shadow-overlay:0 18px 48px rgba(0,0,0,.10); --shadow-savebar:0 6px 24px rgba(0,0,0,.08);
+  --duration:140ms; --ease:cubic-bezier(.2,.7,.3,1);
+}
+@media (prefers-reduced-motion: reduce) { :root { --duration:.01ms } }

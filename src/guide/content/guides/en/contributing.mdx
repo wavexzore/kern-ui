@@ -1,0 +1,19 @@
+# Contributing
+
+Raise Q, add a draft registry entry, two reviews before stable.
+
+## Rules
+
+1. Use `src/kern` components and tokens only.
+2. Pages contain no hex, native tables, buttons or dialogs.
+3. Change registry and docs before implementation.
+
+## Example
+
+<Demo id="trigger/basic" />
+
+## Checks
+
+- `npm run check:kern`
+- `npm run test`
+- `npx playwright test --grep a11y`
