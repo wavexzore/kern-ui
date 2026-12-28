@@ -69,6 +69,7 @@ npm run build -w docs
 ## CI 与本地门禁
 
 - `.github/workflows/ci.yml`：`push`/`pull_request` 跑 lint、typecheck、tokens:check、check:kern、单元与行为测试、文档站构建。无障碍跑在 linux，视觉基线跑在 macOS（基线文件按 `darwin` 命名，跨平台会误报）。
+- 视觉 job 为**非阻塞**观察项：基线按本机字体度量生成，运行器字体会让 390 档重排。本地 `npm run test:e2e -- visual` 才是权威，CI 只负责发现变化。
 - 本地等价一键：`npm run ci`。
 - 推前钩子：`npm run hooks:install` 启用 `scripts/git-hooks/pre-push`，推送前跑 tokens:check / check:kern / lint / typecheck；e2e 只由 CI 跑。
 - 仓库当前无 remote，workflow 在首次推送到 GitHub 后生效。
