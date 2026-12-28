@@ -1,6 +1,8 @@
 # @wavexzore/kern-ui
 
-Kern UI 组件库（代码包）。控制台产品生态共用，不依赖 `docs/`。
+面向控制台的高密度 React 组件库。34 个契约驱动组件，token 化样式，axe 无障碍门禁；控制台产品生态共用，不依赖 `docs/`。
+
+完整说明与组件目录见仓库主页：https://github.com/wavexzore/kern-ui
 
 ## 安装
 
@@ -19,7 +21,7 @@ npm i @wavexzore/kern-ui
 ## 使用
 
 ```tsx
-import { KernProvider } from '@wavexzore/kern-ui/provider'
+import { KernProvider } from '@wavexzore/kern-ui'
 import { Trigger } from '@wavexzore/kern-ui'
 import '@wavexzore/kern-ui/kern.css'
 import '@wavexzore/kern-ui/styles/tokens.css'
