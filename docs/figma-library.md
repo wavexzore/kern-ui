@@ -1,7 +1,7 @@
 # Figma 库对接
 
 文件：`Kern UI — Library` · https://www.figma.com/design/1Zuqzi81R2jlX1yln5TJc2
-版本记录：`v2.1.0 图表与结构件，契约全覆盖`，file_version_id `2437995894134885110`（前一版 `v2.0.0 多选与异步组合框`，`2437992646586092847`）
+版本记录：`v2.1.0 图表与结构件，契约全覆盖`，file_version_id `2437993798198472306`（前一版 `v2.0.0 多选与异步组合框`，`2437992646586092847`）
 
 Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.json`、`contracts.ts`），跑绿门禁后再回填本库。
 
