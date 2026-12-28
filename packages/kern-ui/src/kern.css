@@ -35,7 +35,7 @@
 .kern-text-field-wrap .kern-text-field{padding-inline:34px}
 .kern-text-field-wrap__icon{position:absolute;inset-inline-start:10px;display:flex;color:var(--ink-3)}
 .kern-text-field-wrap__actions{position:absolute;inset-inline-end:6px;display:flex;align-items:center;gap:2px}
-.kern-text-field-wrap__actions .kern-text-field-wrap__clear{position:static;display:flex;border:0;background:none;cursor:pointer;color:var(--ink-3);padding:4px}
+.kern-text-field-wrap__actions .kern-text-field-wrap__clear{position:static;display:flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;border:0;background:none;cursor:pointer;color:var(--ink-3);padding:4px}
 .kern-text-field-wrap[data-actions="2"] .kern-text-field{padding-inline-end:64px}
 .kern-combo-box{position:relative}
 .kern-combo-box__trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:start}
