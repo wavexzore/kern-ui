@@ -1,6 +1,6 @@
 @layer base, components;
-@import 'kern-ui/styles/tokens.css';
-@import 'kern-ui/kern.css';
+@import '@wavexzore/kern-ui/styles/tokens.css';
+@import '@wavexzore/kern-ui/kern.css';
 
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }

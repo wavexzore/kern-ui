@@ -1,4 +1,4 @@
-import { TabSet } from 'kern-ui'
+import { TabSet } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

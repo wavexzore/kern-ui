@@ -1,5 +1,5 @@
 {
-  "name": "kern-ui",
+  "name": "@wavexzore/kern-ui",
   "version": "1.0.0",
   "private": false,
   "type": "module",
@@ -73,6 +73,7 @@
     "*.css"
   ],
   "publishConfig": {
-    "access": "restricted"
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
   }
 }

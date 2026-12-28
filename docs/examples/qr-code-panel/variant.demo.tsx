@@ -1,4 +1,4 @@
-import { QRCodePanel } from 'kern-ui'
+import { QRCodePanel } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

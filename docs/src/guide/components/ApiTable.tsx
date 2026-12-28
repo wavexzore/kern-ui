@@ -1,5 +1,5 @@
-import { bySlug } from 'kern-ui/registry'
-import { useKern } from 'kern-ui'
+import { bySlug } from '@wavexzore/kern-ui/registry'
+import { useKern } from '@wavexzore/kern-ui'
 
 export function ApiTable({ slug }: { slug: string }) {
   const entry = bySlug(slug)

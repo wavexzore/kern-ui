@@ -1,4 +1,4 @@
-import { CheckBox } from 'kern-ui'
+import { CheckBox } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

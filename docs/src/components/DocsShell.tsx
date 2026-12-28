@@ -1,8 +1,8 @@
 import { Github, Menu, Search, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { CommandPalette, ComboBox, Trigger, useKern, type PaletteItem } from 'kern-ui'
-import { registry } from 'kern-ui/registry'
+import { CommandPalette, ComboBox, Trigger, useKern, type PaletteItem } from '@wavexzore/kern-ui'
+import { registry } from '@wavexzore/kern-ui/registry'
 
 const categories = [
   { id: 'action', zh: '操作', en: 'Action' },

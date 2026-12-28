@@ -5,7 +5,7 @@ import { DocsShell } from '@/components/DocsShell'
 import { ComponentDocPage } from '@/guide/components/ComponentDocPage'
 import { GuideOverview } from '@/guide/components/GuideOverview'
 import { GuidePage } from '@/guide/components/GuidePage'
-import { InlineAlert, ConfirmProvider, EmptyState, ToastProvider, KernProvider } from 'kern-ui'
+import { InlineAlert, ConfirmProvider, EmptyState, ToastProvider, KernProvider } from '@wavexzore/kern-ui'
 import { HomePage } from '@/pages/HomePage'
 import { pageRoutes } from '@/routes/pages'
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Trigger, RecordTable, Modal, EmptyState, FormField, TextField, Metric, PageHeader, Pagination, Panel, ComboBox, StatusTag, Toolbar, confirm, toast, type RecordColumn } from 'kern-ui'
+import { Trigger, RecordTable, Modal, EmptyState, FormField, TextField, Metric, PageHeader, Pagination, Panel, ComboBox, StatusTag, Toolbar, confirm, toast, type RecordColumn } from '@wavexzore/kern-ui'
 
 export type SampleKind = 'list' | 'detail' | 'settings' | 'analytics' | 'form'
 type Row = { id: string; name: string; status: string; amount: string; time: string }

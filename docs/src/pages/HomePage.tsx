@@ -1,6 +1,6 @@
 import { ArrowRight, Accessibility, Boxes, BookOpen, Github, Layers, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Trigger, useKern } from 'kern-ui'
+import { Trigger, useKern } from '@wavexzore/kern-ui'
 
 export function HomePage() {
   const { locale } = useKern()

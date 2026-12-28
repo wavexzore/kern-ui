@@ -1,4 +1,4 @@
-import { Metric } from 'kern-ui'
+import { Metric } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

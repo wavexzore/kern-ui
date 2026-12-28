@@ -21,7 +21,7 @@ npm run dev
 `KernProvider` 注入 locale 与全部内置文案。应用入口必须包一层，否则组件回退英文并给出 warn。
 
 ```tsx
-import { KernProvider, ToastProvider, ConfirmProvider } from 'kern-ui'
+import { KernProvider, ToastProvider, ConfirmProvider } from '@wavexzore/kern-ui'
 
 createRoot(el).render(
   <KernProvider locale="zh-CN">
@@ -45,7 +45,7 @@ createRoot(el).render(
 ## 第一个页面
 
 ```tsx
-import { PageHeader, Panel, FormField, TextField, Trigger, toast } from 'kern-ui'
+import { PageHeader, Panel, FormField, TextField, Trigger, toast } from '@wavexzore/kern-ui'
 
 export function ProjectPage() {
   return (

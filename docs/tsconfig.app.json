@@ -20,8 +20,8 @@
     "paths": {
       "@/*": ["src/*"],
       "@examples/*": ["examples/*"],
-      "kern-ui": ["../packages/kern-ui/src/index.ts"],
-      "kern-ui/*": ["../packages/kern-ui/src/*"]
+      "@wavexzore/kern-ui": ["../packages/kern-ui/src/index.ts"],
+      "@wavexzore/kern-ui/*": ["../packages/kern-ui/src/*"]
     }
   },
   "include": ["src", "examples"]

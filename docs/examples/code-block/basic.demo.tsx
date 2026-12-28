@@ -1,4 +1,4 @@
-import { CodeBlock } from 'kern-ui'
+import { CodeBlock } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

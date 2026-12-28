@@ -1,4 +1,4 @@
-import { RowActionMenu } from 'kern-ui'
+import { RowActionMenu } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

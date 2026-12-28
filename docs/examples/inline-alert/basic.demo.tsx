@@ -1,4 +1,4 @@
-import { InlineAlert } from 'kern-ui'
+import { InlineAlert } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

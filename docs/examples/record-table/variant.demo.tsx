@@ -1,4 +1,4 @@
-import { RecordTable } from 'kern-ui'
+import { RecordTable } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

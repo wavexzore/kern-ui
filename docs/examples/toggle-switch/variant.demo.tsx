@@ -1,4 +1,4 @@
-import { ToggleSwitch } from 'kern-ui'
+import { ToggleSwitch } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

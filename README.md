@@ -76,9 +76,10 @@ npm run build -w docs
 
 ## 发布
 
-- 版本号：`npm version minor -w packages/kern-ui`（按语义化，勿手改），随后 `npm run changelog` 生成变更段。
-- 预检：`npm run verify:pack -w packages/kern-ui`，检查 tarball 只含 `dist/`、体积合理。
-- 目标仓：本地 Verdaccio 用 `npm publish -w packages/kern-ui --registry http://127.0.0.1:4873`；GitHub Packages 需先把包名改为 `@wavexzore/kern-ui`，按 `.npmrc.example` 配 registry 与 token。
+- 包名 `@wavexzore/kern-ui`，默认 `publishConfig` 指向 GitHub Packages。
+- 版本号：`npm version minor -w @wavexzore/kern-ui`（按语义化，勿手改），随后 `npm run changelog` 生成变更段。
+- 预检：`npm run verify:pack -w @wavexzore/kern-ui`，检查 tarball 只含 `dist/`、体积合理。
+- 发布：GitHub Packages 按 `.npmrc.example` 配 token 后 `npm publish -w @wavexzore/kern-ui`；本地 Verdaccio 用 `npm publish -w @wavexzore/kern-ui --registry http://127.0.0.1:4873`。
 - 顺序：先发 npm，再 publish Figma 库（Figma 永远滞后一版）。
 - `prepublishOnly` 会强制重建，`dist/` 不入 git。
 

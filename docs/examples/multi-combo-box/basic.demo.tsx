@@ -1,4 +1,4 @@
-import { MultiComboBox } from 'kern-ui'
+import { MultiComboBox } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

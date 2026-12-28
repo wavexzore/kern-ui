@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useKern } from 'kern-ui'
+import { useKern } from '@wavexzore/kern-ui'
 
 type TocItem = { id: string; text: string; level: number }
 

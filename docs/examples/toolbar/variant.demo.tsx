@@ -1,4 +1,4 @@
-import { Trigger, ComboBox, Toolbar } from 'kern-ui'
+import { Trigger, ComboBox, Toolbar } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

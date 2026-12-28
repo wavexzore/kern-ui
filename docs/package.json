@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.1",
-    "kern-ui": "*",
+    "@wavexzore/kern-ui": "*",
     "lucide-react": "^0.469.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

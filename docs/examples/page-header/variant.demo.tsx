@@ -1,4 +1,4 @@
-import { Trigger, PageHeader } from 'kern-ui'
+import { Trigger, PageHeader } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

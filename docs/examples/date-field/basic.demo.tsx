@@ -1,4 +1,4 @@
-import { DateField } from 'kern-ui'
+import { DateField } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

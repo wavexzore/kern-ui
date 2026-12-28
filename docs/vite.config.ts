@@ -11,7 +11,7 @@ export default defineConfig({
     { enforce: 'pre', ...mdx({ providerImportSource: '@mdx-js/react', jsxImportSource: 'react', remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'wrap' }]] }) },
     react(),
   ],
-  resolve: { alias: { '@': path.resolve(__dirname, 'src'), '@examples': path.resolve(__dirname, 'examples'), 'kern-ui': path.resolve(__dirname, '../packages/kern-ui/src') } },
+  resolve: { alias: { '@': path.resolve(__dirname, 'src'), '@examples': path.resolve(__dirname, 'examples'), '@wavexzore/kern-ui': path.resolve(__dirname, '../packages/kern-ui/src') } },
   build: {
     rollupOptions: {
       output: {

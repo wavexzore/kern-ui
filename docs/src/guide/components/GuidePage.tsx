@@ -1,7 +1,7 @@
 import { MDXProvider } from '@mdx-js/react'
 import { Suspense, useEffect, useState, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { InlineAlert, useKern } from 'kern-ui'
+import { InlineAlert, useKern } from '@wavexzore/kern-ui'
 import { loadGuide } from '../loader'
 import { Demo } from './Demo'
 import { DocToc } from './DocToc'

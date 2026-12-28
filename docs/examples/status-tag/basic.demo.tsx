@@ -1,4 +1,4 @@
-import { StatusTag } from 'kern-ui'
+import { StatusTag } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

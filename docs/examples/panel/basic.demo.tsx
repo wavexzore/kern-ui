@@ -1,4 +1,4 @@
-import { Panel } from 'kern-ui'
+import { Panel } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

@@ -1,4 +1,4 @@
-import { EmptyState } from 'kern-ui'
+import { EmptyState } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

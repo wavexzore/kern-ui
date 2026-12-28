@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { registry } from 'kern-ui/registry'
+import { registry } from '@wavexzore/kern-ui/registry'
 
 const KERN = '../packages/kern-ui'
 

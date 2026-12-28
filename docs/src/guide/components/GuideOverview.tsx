@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Compass, FormInput, Layers, LayoutPanelLeft, MessageSquare, MousePointerClick, Table2 } from 'lucide-react'
-import { useKern } from 'kern-ui'
-import { registry } from 'kern-ui/registry'
+import { useKern } from '@wavexzore/kern-ui'
+import { registry } from '@wavexzore/kern-ui/registry'
 
 const categories = [
   { id: 'action', zh: '操作', en: 'Action', Icon: MousePointerClick },

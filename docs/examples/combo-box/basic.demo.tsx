@@ -1,4 +1,4 @@
-import { ComboBox } from 'kern-ui'
+import { ComboBox } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

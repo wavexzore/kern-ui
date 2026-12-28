@@ -1,4 +1,4 @@
-import { TextArea } from 'kern-ui'
+import { TextArea } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

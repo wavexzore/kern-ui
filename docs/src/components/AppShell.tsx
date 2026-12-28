@@ -1,7 +1,7 @@
 import { Menu, Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { Trigger, CommandPalette, ComboBox, useKern, type PaletteItem } from 'kern-ui'
+import { Trigger, CommandPalette, ComboBox, useKern, type PaletteItem } from '@wavexzore/kern-ui'
 import { pageRoutes } from '@/routes/pages'
 
 type Label = { zh: string; en: string }

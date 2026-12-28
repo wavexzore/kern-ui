@@ -1,4 +1,4 @@
-import { RadioItem, RadioGroup } from 'kern-ui'
+import { RadioItem, RadioGroup } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

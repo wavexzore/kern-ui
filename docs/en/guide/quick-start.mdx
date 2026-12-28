@@ -21,7 +21,7 @@ Default URL: `http://localhost:5173`.
 `KernProvider` injects locale and every built-in label. The app root must wrap it; otherwise components fall back to English with a warning.
 
 ```tsx
-import { KernProvider, ToastProvider, ConfirmProvider } from 'kern-ui'
+import { KernProvider, ToastProvider, ConfirmProvider } from '@wavexzore/kern-ui'
 
 createRoot(el).render(
   <KernProvider locale="zh-CN">
@@ -45,7 +45,7 @@ The style entry needs two imports in fixed order:
 ## First page
 
 ```tsx
-import { PageHeader, Panel, FormField, TextField, Trigger, toast } from 'kern-ui'
+import { PageHeader, Panel, FormField, TextField, Trigger, toast } from '@wavexzore/kern-ui'
 
 export function ProjectPage() {
   return (

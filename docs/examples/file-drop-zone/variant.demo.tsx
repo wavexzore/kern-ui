@@ -1,4 +1,4 @@
-import { FileDropZone } from 'kern-ui'
+import { FileDropZone } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

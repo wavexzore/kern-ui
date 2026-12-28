@@ -1,4 +1,4 @@
-import { AsyncComboBox } from 'kern-ui'
+import { AsyncComboBox } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

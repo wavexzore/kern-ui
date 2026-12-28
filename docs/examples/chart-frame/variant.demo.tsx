@@ -1,5 +1,5 @@
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from 'recharts'
-import { ChartFrame } from 'kern-ui'
+import { ChartFrame } from '@wavexzore/kern-ui'
 
 const data = [
   { hour: '00', value: 42 }, { hour: '04', value: 55 }, { hour: '08', value: 68 },

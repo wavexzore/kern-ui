@@ -1,4 +1,4 @@
-import { FormField, TextField } from 'kern-ui'
+import { FormField, TextField } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

@@ -1,4 +1,4 @@
-import { DescriptionList } from 'kern-ui'
+import { DescriptionList } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

@@ -1,7 +1,7 @@
 import { Check, Code2, Copy } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { CodeBlock, Trigger, useKern } from 'kern-ui'
+import { CodeBlock, Trigger, useKern } from '@wavexzore/kern-ui'
 import { demos } from '../demos.generated'
 
 export function Demo({ id }: { id: string }) {

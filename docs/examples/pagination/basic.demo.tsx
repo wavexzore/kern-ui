@@ -1,4 +1,4 @@
-import { Pagination } from 'kern-ui'
+import { Pagination } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

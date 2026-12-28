@@ -1,4 +1,4 @@
-import { PageHeader } from 'kern-ui'
+import { PageHeader } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

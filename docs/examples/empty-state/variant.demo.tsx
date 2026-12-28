@@ -1,4 +1,4 @@
-import { Trigger, EmptyState } from 'kern-ui'
+import { Trigger, EmptyState } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

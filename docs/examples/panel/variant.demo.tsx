@@ -1,4 +1,4 @@
-import { Panel, Trigger } from 'kern-ui'
+import { Panel, Trigger } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

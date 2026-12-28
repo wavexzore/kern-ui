@@ -1,4 +1,4 @@
-import { ChartFrame } from 'kern-ui'
+import { ChartFrame } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

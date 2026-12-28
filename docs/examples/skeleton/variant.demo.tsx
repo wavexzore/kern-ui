@@ -1,4 +1,4 @@
-import { Skeleton } from 'kern-ui'
+import { Skeleton } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

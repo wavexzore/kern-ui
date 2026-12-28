@@ -1,4 +1,4 @@
-import { BulkActionBar, Trigger } from 'kern-ui'
+import { BulkActionBar, Trigger } from '@wavexzore/kern-ui'
 
 export default function Demo() {
   return (

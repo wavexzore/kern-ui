@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IpListEditor } from 'kern-ui'
+import { IpListEditor } from '@wavexzore/kern-ui'
 
 function DemoInner() {
   const [v, setV] = useState(['10.0.0.1', 'bad-ip', '10.0.0.1'])
