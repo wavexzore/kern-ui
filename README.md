@@ -47,7 +47,7 @@ npm run tokens:check # 校验生成物同步与裸色值（npm test 已前置）
 npm run test         # 依次运行 kern-ui 与 docs 的 vitest
 npm run typecheck
 npm run gen:demos    # 重新生成 demo 索引
-npm run check:kern   # 扫描样例页面裸控件与 hex（check:ui 为兼容别名）
+npm run check:kern   # 扫描样例页面裸控件与 hex（npm test 已前置，check:ui 为兼容别名）
 npm run test:e2e -- a11y
 npm run test:e2e -- visual
 npm run build

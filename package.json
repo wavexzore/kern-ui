@@ -14,7 +14,7 @@
     "lint": "eslint .",
     "tokens:build": "node scripts/tokens-build.mjs",
     "tokens:check": "node scripts/tokens-check.mjs",
-    "test": "npm run tokens:check && npm run test -w packages/kern-ui && npm run test -w docs",
+    "test": "npm run tokens:check && npm run check:kern && npm run test -w packages/kern-ui && npm run test -w docs",
     "test:e2e": "npm run test:e2e -w docs --",
     "gen:demos": "npm run gen:demos -w docs --",
     "check:kern": "npm run check:kern -w docs --",
