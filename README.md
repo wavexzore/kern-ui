@@ -10,6 +10,8 @@ Kern UI 是一个独立的 UI 组件工程，采用 npm workspaces 分为「代�
 
 组件库供 `AIProxyV3/web2` 等控制台迁移使用。Figma 侧的库文件与对账规则见 `docs/figma-library.md`。
 
+仓库：https://github.com/wavexzore/kern-ui （公开）。CI 在 push 与 PR 上跑全部门禁。
+
 ## Tokens 单一真相
 
 `tokens/core.json` 是唯一可改点，CI 门禁 `tokens:check` 保证生成物与源同步：
@@ -75,7 +77,7 @@ npm run build -w docs
 
 - 版本号：`npm version minor -w packages/kern-ui`（按语义化，勿手改），随后 `npm run changelog` 生成变更段。
 - 预检：`npm run verify:pack -w packages/kern-ui`，检查 tarball 只含 `dist/`、体积合理。
-- 目标仓：本地 Verdaccio 用 `npm publish -w packages/kern-ui --registry http://127.0.0.1:4873`；GitHub Packages 需先把包名改为 `@<org>/kern-ui`，按 `.npmrc.example` 配 registry 与 token。
+- 目标仓：本地 Verdaccio 用 `npm publish -w packages/kern-ui --registry http://127.0.0.1:4873`；GitHub Packages 需先把包名改为 `@wavexzore/kern-ui`，按 `.npmrc.example` 配 registry 与 token。
 - 顺序：先发 npm，再 publish Figma 库（Figma 永远滞后一版）。
 - `prepublishOnly` 会强制重建，`dist/` 不入 git。
 
