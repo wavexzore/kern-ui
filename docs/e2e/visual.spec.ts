@@ -1,4 +1,4 @@
-// 0.5% 容差：跨机器字体抗锯齿差异不应算回归；高度变化仍由尺寸比对兜住
+// 2% 容差：跨机器字体抗锯齿差异约 1%，高度变化仍由尺寸比对兜住
 import { expect, test } from '@playwright/test'
 import { registry } from '../../packages/kern-ui/src/registry'
 import { pageRoutes } from '../src/routes/pages'
@@ -20,7 +20,7 @@ for (const e of registry) {
       })
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(150)
-      await expect(page).toHaveScreenshot(`${e.slug}-${width}.png`, { fullPage: true, maxDiffPixelRatio: 0.005 })
+      await expect(page).toHaveScreenshot(`${e.slug}-${width}.png`, { fullPage: true, maxDiffPixelRatio: 0.02 })
     })
   }
 }
@@ -32,7 +32,7 @@ for (const width of widths) {
     await page.locator('.kern-landing h1').waitFor()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(200)
-    await expect(page).toHaveScreenshot(`landing-${width}.png`, { fullPage: true, maxDiffPixelRatio: 0.005 })
+    await expect(page).toHaveScreenshot(`landing-${width}.png`, { fullPage: true, maxDiffPixelRatio: 0.02 })
   })
 }
 
