@@ -6,7 +6,7 @@ const tags = execFileSync('git', ['tag', '--sort=-v:refname'], { encoding: 'utf8
 const last = tags[0]
 const range = last ? `${last}..HEAD` : 'HEAD'
 const log = execFileSync('git', ['log', range, '--pretty=%s%x09%b%x00'], { encoding: 'utf8' })
-const version = JSON.parse(readFileSync('package.json', 'utf8')).version
+const version = JSON.parse(readFileSync('packages/kern-ui/package.json', 'utf8')).version
 
 const GROUPS = { feat: '新功能', fix: '修复', refactor: '重构', test: '测试', docs: '文档' }
 const buckets = new Map(Object.keys(GROUPS).map((k) => [k, []]))
@@ -34,5 +34,11 @@ if (other.length) {
 }
 
 const previous = (() => { try { return readFileSync('CHANGELOG.md', 'utf8') } catch { return '' } })()
-writeFileSync('CHANGELOG.md', lines.join('\n') + (previous ? `\n${previous}` : ''))
+// 重跑同一版本时替换旧段落而不是叠加
+const rest = (() => {
+  if (!previous.startsWith(`## v${version}`)) return previous
+  const nextHeading = previous.indexOf('\n## v', 1)
+  return nextHeading === -1 ? '' : previous.slice(nextHeading + 1)
+})()
+writeFileSync('CHANGELOG.md', lines.join('\n') + (rest ? `\n${rest}` : ''))
 console.log(`CHANGELOG.md 已更新（v${version}，${range}）`)
