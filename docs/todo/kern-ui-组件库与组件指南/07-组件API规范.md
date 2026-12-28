@@ -36,7 +36,7 @@ type Controllable<T> = {
 
 ### 0.3 状态矩阵（每个交互组件必须实现）
 
-机器可读副本在 `packages/kern-ui/src/registry.ts` 的 `contract` 字段，`src/__tests__/contract.test.ts` 校验：选择器必须能在 `kern.css` 命中、token 必须在 `tokens/core.json` 且不越白名单。改本表必须同步改 registry。
+机器可读副本在 `packages/kern-ui/src/contracts.ts`（按 slug 维护，registry 导出时挂载），`src/__tests__/contract.test.ts` 校验：选择器必须能在 `kern.css` 命中、token 必须在 `tokens/core.json` 且不越白名单。改本表必须同步改 contracts.ts；新增组件无契约即测试失败。
 
 | 状态 | 视觉 | 语义 |
 |---|---|---|

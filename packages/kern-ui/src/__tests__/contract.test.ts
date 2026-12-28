@@ -15,8 +15,8 @@ const usesSelector = (line: string, selector: string) => selectorMembers(line).s
 const withContract = registry.filter((entry) => entry.contract)
 
 describe('组件契约', () => {
-  test('至少两个组件已完成契约（模板锚点）', () => {
-    expect(withContract.map((e) => e.slug)).toEqual(expect.arrayContaining(['status-tag', 'trigger']))
+  test('每个组件都必须有契约', () => {
+    expect(withContract.map((e) => e.slug).sort()).toEqual(registry.map((e) => e.slug).sort())
   })
 
   for (const entry of withContract) {
@@ -70,7 +70,8 @@ describe('组件契约', () => {
         for (const line of cssLines) {
           if (!line.includes("{") || !selectors.some((s) => usesSelector(line, s))) continue
           for (const hit of line.matchAll(/var\((--[a-z0-9-]+)\)/g)) {
-            if (!allowed.has(hit[1])) leaked.push([hit[1], line.slice(0, 60)])
+            // --radix-* 是组件内部尺寸变量，不属于设计 token
+            if (!allowed.has(hit[1]) && !hit[1].startsWith('--radix-')) leaked.push([hit[1], line.slice(0, 60)])
           }
         }
         expect(leaked).toEqual([])
