@@ -71,6 +71,14 @@ npm run build -w docs
 - 推前钩子：`npm run hooks:install` 启用 `scripts/git-hooks/pre-push`，推送前跑 tokens:check / check:kern / lint / typecheck；e2e 只由 CI 跑。
 - 仓库当前无 remote，workflow 在首次推送到 GitHub 后生效。
 
+## 发布
+
+- 版本号：`npm version minor -w packages/kern-ui`（按语义化，勿手改），随后 `npm run changelog` 生成变更段。
+- 预检：`npm run verify:pack -w packages/kern-ui`，检查 tarball 只含 `dist/`、体积合理。
+- 目标仓：本地 Verdaccio 用 `npm publish -w packages/kern-ui --registry http://127.0.0.1:4873`；GitHub Packages 需先把包名改为 `@<org>/kern-ui`，按 `.npmrc.example` 配 registry 与 token。
+- 顺序：先发 npm，再 publish Figma 库（Figma 永远滞后一版）。
+- `prepublishOnly` 会强制重建，`dist/` 不入 git。
+
 ## Docker 部署与升级
 
 部署文件：`Dockerfile`、`docker/nginx.conf`、`.dockerignore`、`docker-compose.yml`、`scripts/docker-deploy.sh`。镜像内由 Nginx 托管 `docs/dist` 静态站点，支持 React Router SPA 回退与 `/healthz` 健康检查。

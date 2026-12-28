@@ -1,0 +1,8 @@
+# 本地 Verdaccio（默认）：无需登录配置，直接 npm publish --registry 到本地实例。
+# registry=http://127.0.0.1:4873
+
+# GitHub Packages：包名需改为 @<org>/kern-ui，并取消下面两行注释、把 org 换成实际组织。
+# @<org>:registry=https://npm.pkg.github.com
+# //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+
+# 发布前构建产物在 dist/，files 只收 dist，源码不进 tarball。
