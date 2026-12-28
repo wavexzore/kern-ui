@@ -63,6 +63,13 @@ npm run build -w docs
 
 首次跑视觉测试前先安装浏览器：`npx playwright install chromium`。
 
+## CI 与本地门禁
+
+- `.github/workflows/ci.yml`：`push`/`pull_request` 跑 lint、typecheck、tokens:check、check:kern、单元与行为测试、文档站构建。无障碍跑在 linux，视觉基线跑在 macOS（基线文件按 `darwin` 命名，跨平台会误报）。
+- 本地等价一键：`npm run ci`。
+- 推前钩子：`npm run hooks:install` 启用 `scripts/git-hooks/pre-push`，推送前跑 tokens:check / check:kern / lint / typecheck；e2e 只由 CI 跑。
+- 仓库当前无 remote，workflow 在首次推送到 GitHub 后生效。
+
 ## Docker 部署与升级
 
 部署文件：`Dockerfile`、`docker/nginx.conf`、`.dockerignore`、`docker-compose.yml`、`scripts/docker-deploy.sh`。镜像内由 Nginx 托管 `docs/dist` 静态站点，支持 React Router SPA 回退与 `/healthz` 健康检查。

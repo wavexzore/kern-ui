@@ -1,0 +1,12 @@
+#!/bin/sh
+# 由 npm run hooks:install 启用（core.hooksPath 指向本目录）
+set -e
+echo '[pre-push] tokens:check'
+npm run --silent tokens:check
+echo '[pre-push] check:kern'
+npm run --silent check:kern
+echo '[pre-push] lint'
+npm run --silent lint
+echo '[pre-push] typecheck'
+npm run --silent typecheck
+echo '[pre-push] 通过。e2e 由 CI 跑。'
