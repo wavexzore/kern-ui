@@ -1,10 +1,25 @@
 export type ComponentStatus = 'draft' | 'stable' | 'deprecated'
+export type TokenRef = `--${string}`
+export type StateId = 'default' | 'hover' | 'focus-visible' | 'active' | 'disabled' | 'loading' | 'invalid' | 'readonly' | 'open' | 'checked' | 'empty'
+export type StateContract = {
+  id: StateId
+  selectors: string[]            // 必须能在 kern.css 里原文命中；无样式差异时可空
+  tokens: TokenRef[]
+  note: { zh: string; en: string }
+}
+export type Contract = {
+  spec: string                   // 对应 07-组件API规范 的小节路径
+  states: StateContract[]
+  tokens: TokenRef[]             // 该组件允许消费的 token 全集
+  forbidden: Array<{ zh: string; en: string }>
+}
 export type ComponentEntry = {
   slug: string; name: { zh: string; en: string }; kind: 'component' | 'pattern'
   file: string; category: 'action'|'form'|'layout'|'data'|'feedback'|'overlay'|'navigation'
   interactive: boolean; status: ComponentStatus; since: string; demos: string[]
   a11y: { role: string; keyboard: string[]; labels: string[] }
   api: { props: Array<{ name: string; type: string; description: { zh: string; en: string } }>; events: unknown[]; slots: unknown[]; methods: unknown[] }
+  contract?: Contract
 }
 import { api as api_trigger } from './api/trigger.api'
 import { api as api_form_field } from './api/form-field.api'
@@ -48,6 +63,30 @@ export const registry: ComponentEntry[] = [
     status: 'stable', since: '0.1.0', demos: ['basic', 'variant'],
     a11y: { role: 'button', keyboard: ["Enter", "Space"], labels: ["可访问名"] },
     api: api_trigger,
+    contract: {
+      spec: 'docs/todo/kern-ui-组件库与组件指南/07-组件API规范.md#1-trigger',
+      states: [
+        { id: 'default', selectors: ['.kern-trigger'], tokens: ['--ink', '--accent', '--on-accent', '--card', '--line-strong', '--well', '--accent-soft', '--danger', '--signal', '--on-signal', '--size-control', '--size-control-sm', '--size-control-lg'],
+          note: { zh: '基线：primary 黑底白字，default 白底描边，text 透明，danger 描边红字，chip 浅底', en: 'Baseline: primary solid ink, default outlined, text transparent, danger outlined red, chip soft fill' } },
+        { id: 'hover', selectors: ['.kern-trigger[data-variant=primary]:hover', '.kern-trigger[data-variant=default]:hover', '.kern-trigger[data-variant=text]:hover'],
+          tokens: ['--ink-2', '--accent-soft'],
+          note: { zh: 'primary 压深；default/text 出现浅底', en: 'primary darkens; default/text gain a soft fill' } },
+        { id: 'focus-visible', selectors: ['.kern-trigger:focus-visible'], tokens: ['--focus-ring'],
+          note: { zh: '2px 焦点环 offset 2，仅键盘', en: '2px focus ring at offset 2, keyboard only' } },
+        { id: 'active', selectors: [], tokens: ['--ink-2'],
+          note: { zh: '沿用 hover 背景，不位移', en: 'Reuses hover background, no translation' } },
+        { id: 'disabled', selectors: ['.kern-trigger:disabled'], tokens: [],
+          note: { zh: 'opacity .38 + pointer-events:none；loading 期间同样禁用', en: 'opacity .38 + pointer-events:none; also disabled while loading' } },
+        { id: 'loading', selectors: [], tokens: ['--font-md'],
+          note: { zh: '左侧 spinner，宽度不跳，aria-busy=true', en: 'Leading spinner, width stable, aria-busy=true' } },
+      ],
+      tokens: ['--ink', '--ink-2', '--accent', '--accent-soft', '--on-accent', '--card', '--line-strong', '--well', '--danger', '--signal', '--on-signal', '--focus-ring', '--size-control', '--size-control-sm', '--size-control-lg', '--font-md', '--font-meta', '--font-body', '--sans', '--duration', '--ease'],
+      forbidden: [
+        { zh: '渐变、圆角、阴影', en: 'Gradients, radius, shadows' },
+        { zh: '页面手拼 className="kern-trigger"', en: 'Hand-assembling className="kern-trigger" in pages' },
+        { zh: '无 children 且无 aria-label', en: 'No children and no aria-label' },
+      ],
+    },
   },
   {
     slug: 'form-field', name: { zh: '表单字段', en: 'Form field' }, kind: 'component',
@@ -181,6 +220,21 @@ export const registry: ComponentEntry[] = [
     status: 'stable', since: '0.1.0', demos: ['basic', 'variant'],
     a11y: { role: 'status', keyboard: [], labels: ["文字"] },
     api: api_status_tag,
+    contract: {
+      spec: 'docs/todo/kern-ui-组件库与组件指南/07-组件API规范.md#10-statustag--emptystate--skeleton--inlinealert',
+      states: [
+        { id: 'default', selectors: ['.kern-status-tag'], tokens: ['--accent-soft', '--font-meta', '--ink'],
+          note: { zh: '静态标签：一律浅底，靠 tone 改字色与底', en: 'Static tag: always soft fill; tone only shifts ink and fill' } },
+        { id: 'focus-visible', selectors: ['.kern-status-tag button:focus-visible'], tokens: ['--focus-ring'],
+          note: { zh: '仅当带删除键时生效；标签本体不可聚焦', en: 'Only when a remove button is present; the tag itself is not focusable' } },
+      ],
+      tokens: ['--accent-soft', '--accent', '--on-accent', '--line-strong', '--danger', '--warning', '--info', '--ink', '--font-meta', '--focus-ring'],
+      forbidden: [
+        { zh: '渐变、圆角、阴影', en: 'Gradients, radius, shadows' },
+        { zh: '把标签做成可点按钮（删除键除外）', en: 'Making the tag clickable (except the remove button)' },
+        { zh: '页面手拼颜色代替 tone', en: 'Hand-assembled colors instead of tone' },
+      ],
+    },
   },
   {
     slug: 'empty-state', name: { zh: '空态', en: 'Empty state' }, kind: 'component',
