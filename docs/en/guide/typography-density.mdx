@@ -1,0 +1,48 @@
+# Typography & density
+
+Type and spacing serve scanning. Consoles prioritize density, but must keep clear hierarchy and hit targets.
+
+## Type scale
+
+| Token | Value | Use |
+|---|---:|---|
+| `--font-xs` | 10.5px | Group labels, uppercase meta |
+| `--font-meta` | 12.5px | Table meta, helper text |
+| `--font-md` | 13.5px | Table body, compact forms |
+| `--font-body` | 14.5px | Body copy, buttons |
+| `--font-panel` | 18.5px | Section headings |
+| `--font-h1` | 35px | Detail page title |
+
+Headings use the serif family; body and data use sans or mono. Never set critical information below 12.5px.
+
+## Density baseline
+
+- Row height `--size-row` (52px), header `--size-head` (38px).
+- Controls are 34px by default, 28px compact, 40px large.
+- Spacing uses `--space-1` through `--space-8` only.
+- List pages do not repeat an H1; the header keeps actions only. Detail pages use one H1.
+
+## Page structure
+
+<Demo id="page-header/variant" />
+
+## Rules
+
+1. One H1 per page.
+2. Numbers, money, and durations use `--mono`.
+3. Keep a space between Chinese and Latin; do not force line breaks.
+4. Cap prose at 72ch; allow wrapping in table cells.
+5. Keep the 52px row on mobile; do not shrink hit targets.
+
+## Common mistakes
+
+| Mistake | Result | Fix |
+|---|---|---|
+| 11px body text | Hard to scan | Use `--font-md` |
+| Nested cards and whitespace | Less above the fold | Single border + section heading |
+| H1 again on a list page | Double title | Keep the action row only |
+| Multiple full-width primaries | Split attention | At most one primary |
+
+## Verify
+
+No horizontal overflow at three widths, first-row position on baseline, and no serious axe issues.

@@ -1,0 +1,12 @@
+.git
+.gitignore
+.DS_Store
+**/node_modules
+**/dist
+**/preview
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+**/*.log
+docs/todo
+docs/e2e

@@ -1,0 +1,58 @@
+# Forms
+
+A form's job is to show what to fill, why it failed, and when it succeeded. `FormField` owns labels, hints, errors, and id wiring.
+
+## Anatomy
+
+```tsx
+<FormField label="Callback URL" hint="Must use HTTPS" error={error} required>
+  <TextField value={value} onChange={setValue} />
+</FormField>
+```
+
+- `label` is required; placeholders never replace labels.
+- `hint` explains format; `error` reports validation.
+- `required` renders the marker and `aria-required`.
+- `FormField` generates the control id and injects `aria-describedby`.
+
+## Validation timing
+
+| Timing | Good for | Bad for |
+|---|---|---|
+| blur | Format, length | First visit to an empty form |
+| submit | Required and cross-field | Every keystroke |
+| live | Search, availability | Expensive remote checks |
+
+Error copy says how to fix the value, not just "invalid".
+
+## Input types
+
+- Short text uses `TextField`; multiline uses `TextArea`.
+- Fewer than eight fixed options use `ComboBox`; multi-select uses `MultiComboBox`.
+- Remote search uses `AsyncComboBox` and must handle failure and empty results.
+- Dates use `DateField`, not free text.
+
+<Demo id="form-field/basic" />
+
+## Submission
+
+1. Set the primary action `loading` and block double submits.
+2. Map server field errors back to the matching `FormField`.
+3. Show a focusable `InlineAlert tone="error"` summary at the top.
+4. Toast or navigate on success; clear dirty state.
+
+<Demo id="text-field/variant" />
+
+## Layout
+
+- Single-column forms stay under 560px.
+- Two columns only for short fields; long fields span.
+- Primary action sits left at the end; cancel uses text.
+- Destructive leave uses `confirm`, never `window.confirm`.
+
+## Verify
+
+- Tab order matches visual order.
+- Every control has an accessible name.
+- Errors and hints are associated for screen readers.
+- On failure, focus returns to the summary or first invalid field.

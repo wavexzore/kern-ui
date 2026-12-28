@@ -77,8 +77,8 @@ blocker_policy: "记录 B-###、证据、已尝试方案与恢复动作；规范
 | R-003 | 总览 + 34 组件页 + 11 指南 | 路由遍历 | pass：46 页路由 |
 | R-004 | 每页有 demo/源码/API/a11y | `coverage.test.ts` | pass：coverage + demo |
 | R-005 | zh/en 完整 | parity 测试 | pass：parity |
-| R-006 | WCAG 2.2 AA | axe 0 serious/critical | pass：101 axe |
-| R-007 | 三档无横向溢出 | Playwright 断言 | pass：168 visual/overflow |
+| R-006 | WCAG 2.2 AA | axe 0 serious/critical | pass：102 axe |
+| R-007 | 三档无横向溢出 | Playwright 断言 | pass：171 visual/overflow |
 | R-008 | 重复实现可拦截 | `check:kern` 0 error | pass：check:kern 0 error |
 | R-009 | 文档覆盖可拦截 | `coverage.test.ts` | pass：coverage 拦截 |
 | R-010 | 零表零配置 | `git diff` | pass：0 表 0 配置 |

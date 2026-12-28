@@ -1,0 +1,74 @@
+# Contributing
+
+Prove necessity before writing code. Docs, demos, tests, and implementation ship in one PR; missing pieces block merge.
+
+## 1. Search first
+
+- Search the registry for the same meaning.
+- Extend props before adding a component.
+- A new component needs at least two real pages.
+
+## 2. Write an RFC
+
+Copy `12-新组件RFC模板.md` and answer:
+
+1. Which page problem does it solve?
+2. Why are existing components insufficient?
+3. What are the API, states, and keys?
+4. What is the accessibility contract?
+5. How do we verify and roll back?
+
+Only code after the RFC passes.
+
+## 3. Implementation files
+
+```text
+packages/kern-ui/src/components/<slug>.tsx
+packages/kern-ui/src/api/<slug>.api.ts
+docs/src/guide/__tests__/demos/<slug>.test.tsx
+docs/zh-CN/component/<slug>.mdx
+docs/en/component/<slug>.mdx
+docs/examples/<slug>/basic.demo.tsx
+docs/examples/<slug>/variant.demo.tsx
+```
+
+- Expose refs with `forwardRef` semantics.
+- Use classes from `kern.css`; no inline colors.
+- Prefer Radix for behavior.
+- Put copy in `KernProvider`.
+
+<Demo id="inline-alert/basic" />
+
+## 4. Register and document
+
+1. Add `status: 'draft'` to the registry.
+2. Write zh/en API, demos, and the a11y contract.
+3. Run `npm run gen:demos`.
+4. Keep `npm run test` and `check:kern` green.
+
+## 5. Review
+
+Two reviewers split the work:
+
+| Review | Focus |
+|---|---|
+| Design | Variants, density, copy, visuals |
+| Engineering | Types, state, keys, tests |
+
+After sign-off, all 34 entries move to `stable`. `deprecated` requires a replacement and a migration command.
+
+## 6. Before merge
+
+```bash
+npm run lint && npm run test
+npm run gen:demos -- --check && npm run check:kern
+npm run test:e2e -- a11y && npm run test:e2e -- visual
+npm run build
+```
+
+## Anti-patterns
+
+- Copying a component for one page.
+- Writing pages before the API.
+- Chinese-only docs.
+- Using visual baselines to hide interaction bugs.

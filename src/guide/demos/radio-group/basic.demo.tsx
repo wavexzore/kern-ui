@@ -1,7 +1,0 @@
-import { RadioItem, RadioGroup } from '@/kern'
-
-export default function Demo() {
-  return (
-    <RadioGroup defaultValue="a" aria-label="渠道"><RadioItem value="a">微信</RadioItem><RadioItem value="b">支付宝</RadioItem></RadioGroup>
-  )
-}

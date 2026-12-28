@@ -1,0 +1,74 @@
+# 贡献指南
+
+新组件先证明必要性，再写代码。文档、demo、测试与实现同一 PR，缺一不合并。
+
+## 1. 先查重
+
+- 在 registry 搜索同语义组件。
+- 能通过 props 扩展就不新建。
+- 新组件必须至少有两个真实页面消费。
+
+## 2. 提 RFC
+
+复制 `12-新组件RFC模板.md`，回答：
+
+1. 解决什么页面问题？
+2. 为什么现有组件不够？
+3. API、状态与键位是什么？
+4. 可访问性契约是什么？
+5. 如何验收与回滚？
+
+RFC 通过后再改代码。
+
+## 3. 实现清单
+
+```text
+packages/kern-ui/src/components/<slug>.tsx
+packages/kern-ui/src/api/<slug>.api.ts
+docs/src/guide/__tests__/demos/<slug>.test.tsx
+docs/zh-CN/component/<slug>.mdx
+docs/en/component/<slug>.mdx
+docs/examples/<slug>/basic.demo.tsx
+docs/examples/<slug>/variant.demo.tsx
+```
+
+- 用 `forwardRef` 语义暴露 ref。
+- 只从 `kern.css` 取类，不写内联色。
+- 行为原语优先 Radix。
+- 文案进 `KernProvider`。
+
+<Demo id="inline-alert/basic" />
+
+## 4. 注册与文档
+
+1. 在 registry 加 `status: 'draft'`。
+2. 写 zh/en API、demo、a11y 契约。
+3. 跑 `npm run gen:demos`。
+4. `npm run test` 与 `check:kern` 全绿。
+
+## 5. 评审
+
+两名评审分别检查：
+
+| 评审 | 关注 |
+|---|---|
+| 设计 | 变体、密度、文案、视觉 |
+| 工程 | 类型、状态、键位、测试 |
+
+评审签署后，34 项统一转 `stable`。`deprecated` 必须给出替代项与迁移命令。
+
+## 6. 合并前
+
+```bash
+npm run lint && npm run test
+npm run gen:demos -- --check && npm run check:kern
+npm run test:e2e -- a11y && npm run test:e2e -- visual
+npm run build
+```
+
+## 反模式
+
+- 为单页复制组件。
+- 先写页面再补 API。
+- 只写中文文档。
+- 用视觉基线掩盖交互 bug。

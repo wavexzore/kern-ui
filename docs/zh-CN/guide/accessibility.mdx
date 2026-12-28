@@ -1,0 +1,63 @@
+# 可访问性
+
+目标为 WCAG 2.2 AA。可访问性验收与视觉验收同等重要，严重问题为 0 才能合并。
+
+## 键盘
+
+每个交互件都要有完整键位契约：
+
+| 组件 | 键位 |
+|---|---|
+| Trigger | Enter / Space |
+| Modal | Esc、Tab / Shift+Tab 循环 |
+| ComboBox | ↑ ↓ Home End Enter Esc |
+| TabSet | ← → Home End |
+| RecordTable | 表头排序 Enter / Space |
+
+焦点必须可见，不能被 `outline: none` 静默移除。
+
+## 焦点管理
+
+- 浮层打开时背景根节点 `inert`。
+- 关闭后焦点回到触发元素。
+- 删除当前行后焦点落到下一行或空态动作。
+- 路由切换后焦点进入新页 H1 或主区域。
+
+## 名称与语义
+
+- icon-only 按钮必须有 `aria-label`。
+- 表单控件由 `FormField` 关联 label。
+- 表格必须有 caption 与 scope。
+- 状态不能只用颜色，标签要有文字。
+- 装饰图标 `aria-hidden="true"`。
+
+<Demo id="check-box/basic" />
+
+## 对比度与动效
+
+- 正文与背景对比度 ≥ 4.5:1，大字 ≥ 3:1。
+- 焦点环与相邻色 ≥ 3:1。
+- 遵守 `prefers-reduced-motion`。
+- 不用纯动画表达状态变化。
+
+## 读屏顺序
+
+DOM 顺序即读屏顺序。视觉重排（如移动端 sticky）不得改变语义顺序；必要时用 CSS `order` 前先确认 Tab 顺序仍合理。
+
+## 测试
+
+```bash
+npm run test:e2e -- a11y
+npx playwright test --grep a11y
+```
+
+axe 只覆盖可自动检测的问题；键盘走查与读屏抽查仍是必需项。
+
+## 常见失败
+
+| 失败 | 修正 |
+|---|---|
+| 可点击 `div` | 用 `Trigger` 或补 role/tabIndex/键位 |
+| 焦点被遮罩吞掉 | 浮层内 trap，背景 inert |
+| 错误只变红 | 增加文字与图标 |
+| 关闭后焦点丢失 | 记录触发元素并归还 |

@@ -1,0 +1,70 @@
+# Data tables
+
+`RecordTable` owns semantic tables, sorting, selection, empty states, and horizontal scroll. Requests, pagination state, and permissions stay in the page.
+
+## Minimal use
+
+```tsx
+<RecordTable
+  caption="Members"
+  rows={rows}
+  columns={columns}
+  rowKey={(r) => r.id}
+  rowHeaderKey="name"
+/>
+```
+
+- `caption` is required and visually hidden by default, but readable.
+- `rowHeaderKey` marks the row header and emits `th scope="row"`.
+- Columns use `RecordColumn`; never pass an array of React nodes.
+
+<Demo id="record-table/basic" />
+
+## Columns and alignment
+
+| Content | Align | Width |
+|---|---|---|
+| Name, status | Start | Auto |
+| Money, count | End | Fixed |
+| Time | Start | Fixed, mono |
+| Actions | End | Sticky |
+
+Numeric columns use `--mono`; empty values render `—`.
+
+## Selection and bulk
+
+- Enable `selectable` only when batch actions exist.
+- The header checkbox supports all, mixed, and clear.
+- Show `BulkActionBar` on selection; Esc clears.
+- The page owns cross-page `Set` state; the component emits events.
+
+<Demo id="record-table/variant" />
+
+## Sorting
+
+Sorting is controlled. The page uses `stableSort` to preserve equal-item order and lets the component set `aria-sort`.
+
+```tsx
+const sorted = stableSort(rows, sort, (r, key) => r[key])
+```
+
+## Pagination, empty, and loading
+
+- Pagination sits at the table foot and clamps out-of-range pages.
+- Use `EmptyState kind="empty"` for no data, `no-match` for filtered.
+- Loading keeps the header and row height; use `loading`, never collapse.
+
+<Demo id="pagination/basic" />
+
+## Mobile
+
+- The table scrolls horizontally; the page itself must not overflow.
+- Keep the action column sticky right, with at most two direct actions.
+- Move low-frequency actions into `RowActionMenu`.
+
+## Verify
+
+- Caption and scope are correct.
+- Header sorting and row actions are keyboard reachable.
+- No page-level horizontal overflow at three widths.
+- Empty, busy, and out-of-range states all explain themselves.

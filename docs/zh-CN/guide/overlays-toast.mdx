@@ -1,0 +1,59 @@
+# 浮层与提示
+
+先选层级，再选组件：页内说明用 `InlineAlert`，短反馈用 `toast`，确认用 `confirm`，复杂表单才用 `Modal`。
+
+## 选择表
+
+| 场景 | 组件 | 是否阻断 |
+|---|---|---|
+| 字段错误、页内说明 | `InlineAlert` | 否 |
+| 保存成功、复制成功 | `toast` | 否 |
+| 删除、离开未保存 | `confirm` | 是 |
+| 新建、编辑、多字段 | `Modal` | 是 |
+
+## Modal
+
+- 标题必填，描述说明后果。
+- 头尾固定，body 滚动；不把操作放 body。
+- 宽度只用 `md`(560) 与 `lg`(880)。
+- `busy` 只锁遮罩与关闭，不锁 body 滚动。
+
+<Demo id="modal/basic" />
+
+## 焦点规则
+
+1. 打开后焦点进入首个可操作项或标题。
+2. Tab 在浮层内循环，背景根节点 `inert`。
+3. Esc 关闭，busy 时除外。
+4. 关闭后焦点回到触发元素。
+
+## confirm
+
+`confirm` 返回 Promise，只有异步 `onConfirm` 成功才关闭；失败保留并提示。
+
+```tsx
+if (await confirm({ title: '删除该 Key？', tone: 'danger', onConfirm: remove })) {
+  toast.success('已删除')
+}
+```
+
+## Toast
+
+- 最多 3 条，超出排队。
+- 同 id 更新而不是追加。
+- 成功/信息 `role="status"`，错误 `role="alert"`。
+- 宽度 380 上限，移动端自适应。
+- 悬浮或聚焦时暂停自动关闭。
+
+<Demo id="toast/basic" />
+
+## 文案
+
+标题写动作与对象，正文写后果。避免“确定吗？”；写“删除后将立即失效，无法恢复”。
+
+## 验收
+
+- 背景不可聚焦。
+- Esc 与关闭按钮行为一致。
+- busy 时无法重复提交。
+- 关闭后焦点归还。

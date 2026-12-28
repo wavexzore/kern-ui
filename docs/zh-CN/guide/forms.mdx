@@ -1,0 +1,58 @@
+# 表单
+
+表单的首要目标是让用户知道填什么、为什么错、何时提交成功。`FormField` 统一负责标签、提示、错误与 id 关联。
+
+## 结构
+
+```tsx
+<FormField label="回调地址" hint="必须为 HTTPS" error={error} required>
+  <TextField value={value} onChange={setValue} />
+</FormField>
+```
+
+- `label` 必填；占位符不能替代标签。
+- `hint` 放格式说明，`error` 放校验结果。
+- `required` 同时输出星号与 `aria-required`。
+- 控件 id 由 `FormField` 生成并注入 `aria-describedby`。
+
+## 校验时机
+
+| 时机 | 适合 | 不适合 |
+|---|---|---|
+| blur | 格式、长度 | 空表单首次进入 |
+| submit | 全部必填与跨字段 | 每次输入 |
+| 实时 | 搜索、可用性检查 | 昂贵远程校验 |
+
+错误文案描述如何修正，不写“格式错误”。
+
+## 输入类型
+
+- 短文本用 `TextField`；多行用 `TextArea`。
+- 少于 8 个固定选项用 `ComboBox`；多选用 `MultiComboBox`。
+- 远程搜索用 `AsyncComboBox`，必须处理失败与空结果。
+- 日期用 `DateField`，不要用自由文本。
+
+<Demo id="form-field/basic" />
+
+## 提交状态
+
+1. 提交时主按钮 `loading`，并禁用重复提交。
+2. 服务端字段错误回填到对应 `FormField`。
+3. 顶部错误摘要使用 `InlineAlert tone="error"`，可聚焦。
+4. 成功后 toast 或跳转，不保留脏状态。
+
+<Demo id="text-field/variant" />
+
+## 布局
+
+- 单列表单宽度不超过 560px。
+- 两列只用于短字段，长字段跨列。
+- 主操作在表单末尾左对齐；取消使用 text。
+- 破坏性离开用 `confirm`，不是 `window.confirm`。
+
+## 验收
+
+- Tab 顺序与视觉顺序一致。
+- 每个控件都有可访问名。
+- 错误与 hint 都能被读屏关联。
+- 提交失败后焦点回到错误摘要或首个错误字段。

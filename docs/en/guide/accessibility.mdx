@@ -1,0 +1,63 @@
+# Accessibility
+
+Target WCAG 2.2 AA. Accessibility checks rank equal to visual checks; zero serious issues is the merge bar.
+
+## Keyboard
+
+Every control needs a complete key contract:
+
+| Component | Keys |
+|---|---|
+| Trigger | Enter / Space |
+| Modal | Esc, Tab / Shift+Tab cycle |
+| ComboBox | ↑ ↓ Home End Enter Esc |
+| TabSet | ← → Home End |
+| RecordTable | Enter / Space on sortable headers |
+
+Focus must be visible; never remove it silently with `outline: none`.
+
+## Focus management
+
+- Make the background root `inert` while an overlay is open.
+- Return focus to the trigger on close.
+- After deleting a row, move focus to the next row or the empty-state action.
+- On route change, move focus to the new H1 or main region.
+
+## Names and semantics
+
+- Icon-only buttons require `aria-label`.
+- `FormField` associates labels with controls.
+- Tables require caption and scope.
+- Status needs text, not color alone.
+- Decorative icons use `aria-hidden="true"`.
+
+<Demo id="check-box/basic" />
+
+## Contrast and motion
+
+- Body text contrast ≥ 4.5:1; large text ≥ 3:1.
+- Focus ring contrast ≥ 3:1 against neighbors.
+- Respect `prefers-reduced-motion`.
+- Never rely on animation alone to convey state.
+
+## Reading order
+
+DOM order is reading order. Visual reordering (such as mobile sticky) must not change semantics; verify Tab order before using CSS `order`.
+
+## Testing
+
+```bash
+npm run test:e2e -- a11y
+npx playwright test --grep a11y
+```
+
+axe only catches automatable issues; keyboard walkthroughs and screen-reader spot checks remain required.
+
+## Common failures
+
+| Failure | Fix |
+|---|---|
+| Clickable `div` | Use `Trigger` or add role/tabIndex/keys |
+| Focus swallowed by mask | Trap inside, make background inert |
+| Error shown only in red | Add text and an icon |
+| Focus lost on close | Store the trigger and restore it |

@@ -1,0 +1,52 @@
+# Tokens
+
+Every color, font size, spacing, focus, and size value comes from `packages/kern-ui/src/styles/tokens.css`. Components never hardcode hex; pages never override token values.
+
+## Token groups
+
+| Group | Examples | Use |
+|---|---|---|
+| Surfaces | `--bg` `--screen` `--card` `--well` | Page, card, inset areas |
+| Lines | `--line` `--line-strong` | Dividers, control borders |
+| Text | `--ink` `--ink-2` `--ink-3` | Primary, secondary, meta |
+| Signals | `--signal` `--threshold` | Solid destructive, threshold |
+| Families | `--sans` `--serif` `--mono` | Body, headings, data |
+| Sizes | `--font-meta` `--font-md` `--font-h1` | Meta, body, page title |
+| Dimensions | `--size-control` `--size-row` `--size-head` | Controls, rows, header |
+| Motion | `--duration` `--ease` | Transition rhythm |
+
+## Rules
+
+1. Prefer component variants over tokens: use `Trigger emphasis="solid"` for destructive actions, not page-level `--signal`.
+2. Tokens describe semantics, not screens. A new token must serve at least two components.
+3. No `#fff`, `rgb()`, or inline colors in pages.
+4. Compose surfaces with opacity before inventing another gray.
+
+## CSS example
+
+```css
+.kern-rule {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: var(--space-3);
+}
+```
+
+## Status colors
+
+Status tags use component tones; pages do not assemble colors.
+
+<Demo id="status-tag/basic" />
+
+## Extension process
+
+1. Explain the new token's semantics and consumers in an RFC.
+2. Add it to `tokens.css`, then update component styles.
+3. Run all three visual widths and axe.
+4. Document the old-to-new mapping.
+
+## Verify
+
+- `rg "#[0-9a-fA-F]{3,8}" src` may only hit `tokens.css` and test fixtures.
+- `npm run check:kern`

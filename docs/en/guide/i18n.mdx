@@ -1,0 +1,67 @@
+# i18n
+
+Components hold no copy. Locale, direction, and every built-in label come from `KernProvider`; pages own product copy only.
+
+## Provider
+
+```tsx
+<KernProvider locale="en" dir="ltr">
+  <App />
+</KernProvider>
+```
+
+- `locale` uses BCP 47: `zh-CN`, `en`.
+- `dir` is `ltr` today, reserved for RTL.
+- Pages read locale and labels through `useKern()`.
+
+## Label overrides
+
+Override individual labels without replacing the bundle:
+
+```tsx
+<KernProvider locale="en" labels={{ save: 'Save changes' }}>
+```
+
+Overrides change copy, not structure; keep one meaning across the product.
+
+<Demo id="date-field/basic" />
+
+## Bilingual content
+
+- Every component ships zh-CN and en MDX.
+- Both files list the same demos.
+- API metadata includes both `zh` and `en`.
+- The parity test compares them and fails on any gap.
+
+## Formats
+
+| Type | Chinese | English |
+|---|---|---|
+| Date | `2026-12-03` | `Dec 3, 2026` |
+| Money | `¥ 18.20` | `$18.20` |
+| Count | `1,280 条` | `1,280 items` |
+| Range | `近 7 天` | `Last 7 days` |
+
+Format through component labels or page helpers; never concatenate sentences before translating.
+
+## Layout
+
+- English tends to run longer; buttons have no fixed width.
+- Both languages may wrap; keep line height stable.
+- Check English overflow first on mobile.
+- When truncating, keep the title and expose it via title or detail.
+
+## Common mistakes
+
+| Mistake | Result |
+|---|---|
+| Hardcoded Chinese in components | Mixed-language English pages |
+| Branching business logic on locale | Component coupling |
+| Translating titles only | Missing body and API |
+| Concatenating sentences | Broken word order |
+
+## Verify
+
+- `npm run test -- parity`
+- No overflow after locale switch.
+- Every built-in label comes from the provider.

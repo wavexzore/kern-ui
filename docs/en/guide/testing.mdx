@@ -1,0 +1,68 @@
+# Testing
+
+Tests have five layers: render, behavior, contract, accessibility, and visual. Each ships with its task, never bolted on later.
+
+## Layers
+
+| Layer | Tool | Coverage |
+|---|---|---|
+| Render | Vitest + Testing Library | Default props, variants, empty states |
+| Behavior | user-event | Keyboard, focus, async, controlled state |
+| Contract | ts-morph | Every registry prop exists on the type |
+| Accessibility | axe | Zero serious / critical |
+| Visual | Playwright | 1440 / 1024 / 390 |
+
+<Demo id="tab-set/basic" />
+
+## Component tests
+
+```tsx
+test('escape closes and returns focus', async () => {
+  const user = userEvent.setup()
+  render(<KernProvider locale="en"><Fixture /></KernProvider>)
+  await user.click(screen.getByRole('button', { name: 'Open' }))
+  await user.keyboard('{Escape}')
+  expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus()
+})
+```
+
+At least one normal, one edge, and one keyboard/ARIA test.
+
+## Coverage gate
+
+`coverage.test.ts` checks every registry entry:
+
+- Component file exists.
+- Both MDX files exist.
+- At least two demos.
+- A test file exists.
+- API metadata matches the props type.
+
+## Visual tests
+
+- Wait for demos to mount; never capture a loading state.
+- Pin fonts and time, disable animation.
+- Diff threshold 0.1%; overflow allows 1px.
+- After updating baselines, rerun to prove stability.
+
+## Commands
+
+```bash
+npm run test -- trigger
+npm run test:e2e -- a11y
+npm run test:e2e -- visual
+npm run test:e2e -- visual --update-snapshots
+```
+
+## Flake handling
+
+1. Wait for real content, not a fixed delay.
+2. Mock network and async work; do not depend on services.
+3. Update a baseline only after two consecutive failures.
+4. Never hide a regression with `test.skip`.
+
+## Verify
+
+- The full suite is green.
+- A deliberately broken implementation fails the new test.
+- Baseline changes are reviewed by a human.

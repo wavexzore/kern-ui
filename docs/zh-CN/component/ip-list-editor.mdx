@@ -1,0 +1,35 @@
+# IP 列表编辑
+
+用于维护一组 IPv4 地址或 CIDR 网段（如白名单、黑名单）。支持逐行编辑、批量粘贴、格式与重复校验，并把错误定位到具体行。
+
+## 何时使用
+
+- 需要维护一组 IPv4 地址或 CIDR 网段时。
+- 需要从表格、日志或工单批量粘贴多行地址时。
+- 需要对重复地址和非法格式给出即时反馈时。
+
+## 基础用法
+
+<Demo id="basic" />
+
+## 变体
+
+<Demo id="variant" />
+
+## API
+
+<ApiTable slug="ip-list-editor" />
+
+## 可访问性
+
+- role: `group`
+- keyboard: Tab, ↑↓, Enter
+- labels: label
+
+## Token
+
+只使用 `packages/kern-ui/src/styles/tokens.css`；不写 hex、不写内联颜色。
+
+## 变更记录
+
+- 0.1.0: initial.

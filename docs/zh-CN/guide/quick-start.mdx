@@ -1,0 +1,88 @@
+# 快速开始
+
+本页用 5 分钟搭出一个可运行的页面：安装依赖、挂载 Provider、导入组件、组合页面。
+
+## 环境
+
+- Node.js 20+
+- npm 10+
+- Chromium（首次跑视觉测试前安装）
+
+```bash
+npm install
+npx playwright install chromium
+npm run dev
+```
+
+默认地址 `http://localhost:5173`。
+
+## 挂载 Provider
+
+`KernProvider` 注入 locale 与全部内置文案。应用入口必须包一层，否则组件回退英文并给出 warn。
+
+```tsx
+import { KernProvider, ToastProvider, ConfirmProvider } from 'kern-ui'
+
+createRoot(el).render(
+  <KernProvider locale="zh-CN">
+    <ToastProvider>
+      <ConfirmProvider>
+        <App />
+      </ConfirmProvider>
+    </ToastProvider>
+  </KernProvider>,
+)
+```
+
+样式入口只需两条 import，顺序固定：
+
+```css
+@layer base, components;
+@import './styles/tokens.css';
+@import './kern/kern.css';
+```
+
+## 第一个页面
+
+```tsx
+import { PageHeader, Panel, FormField, TextField, Trigger, toast } from 'kern-ui'
+
+export function ProjectPage() {
+  return (
+    <div className="kern-content">
+      <PageHeader title="新建项目" description="创建后可继续配置成员与配额。" />
+      <Panel title="基本信息">
+        <FormField label="项目名称" required>
+          <TextField placeholder="例如：生产网关" />
+        </FormField>
+        <Trigger onClick={() => toast.success('已创建')}>创建</Trigger>
+      </Panel>
+    </div>
+  )
+}
+```
+
+<Demo id="trigger/basic" />
+
+## 导入规则
+
+1. 只从 `kern-ui` 导入，不直接进 `components/`。
+2. 页面不写原生 `button/table/input/select/dialog`。
+3. 业务请求留在页面或 feature，不进入组件。
+4. 文案走 Provider labels；页面自有文案允许写在页面。
+
+## 命令
+
+| 命令 | 用途 |
+|---|---|
+| `npm run dev` | 本地预览 |
+| `npm run test` | 单测与行为测试 |
+| `npm run check:kern` | 裸控件与 hex 门禁 |
+| `npm run test:e2e -- a11y` | axe 扫描 |
+| `npm run build` | 生产构建 |
+
+## 下一步
+
+- 读[设计原则](/guide/design-principles)与[设计变量](/guide/tokens)。
+- 从[组件总览](/guide/components)挑所需组件。
+- 提交前跑完整命令，见[测试](/guide/testing)。

@@ -1,0 +1,68 @@
+# 测试
+
+测试分五层：渲染、行为、契约、可访问性、视觉。每层都在对应任务内交付，不后补。
+
+## 分层
+
+| 层 | 工具 | 覆盖 |
+|---|---|---|
+| 渲染 | Vitest + Testing Library | 默认 props、变体、空态 |
+| 行为 | user-event | 键盘、焦点、异步、受控 |
+| 契约 | ts-morph | registry props 都存在于类型 |
+| 可访问性 | axe | serious / critical 为 0 |
+| 视觉 | Playwright | 1440 / 1024 / 390 三档 |
+
+<Demo id="tab-set/basic" />
+
+## 组件测试
+
+```tsx
+test('escape closes and returns focus', async () => {
+  const user = userEvent.setup()
+  render(<KernProvider locale="zh-CN"><Fixture /></KernProvider>)
+  await user.click(screen.getByRole('button', { name: '打开' }))
+  await user.keyboard('{Escape}')
+  expect(screen.getByRole('button', { name: '打开' })).toHaveFocus()
+})
+```
+
+至少一个正常、一个边界、一个键盘/ARIA 测试。
+
+## 覆盖门禁
+
+`coverage.test.ts` 检查每个 registry 项：
+
+- 组件文件存在。
+- 两篇 MDX 存在。
+- 至少两个 demo。
+- 测试文件存在。
+- API 元数据与 props 类型一致。
+
+## 视觉测试
+
+- 先等 demo 挂载完成，不能截到加载态。
+- 固定字体与时间，关闭动画。
+- diff 阈值 0.1%，溢出断言允许 1px。
+- 更新基线后必须二次运行确认稳定。
+
+## 常用命令
+
+```bash
+npm run test -- trigger
+npm run test:e2e -- a11y
+npm run test:e2e -- visual
+npm run test:e2e -- visual --update-snapshots
+```
+
+## Flake 处理
+
+1. 截图前等真实内容，不等固定时长。
+2. 网络与异步用 mock，不依赖外部服务。
+3. 同一测试连续失败两次再改基线。
+4. 禁止用 `test.skip` 掩盖真实回归。
+
+## 验收
+
+- 全量测试绿。
+- 新增测试能在故意破坏实现时失败。
+- 基线差异经过人工确认。

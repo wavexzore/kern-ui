@@ -1,0 +1,66 @@
+# Design principles
+
+These principles decide what Kern UI looks like, how it composes, and what must stay out of the component layer. When trade-offs collide, resolve them top to bottom.
+
+## 1. One implementation
+
+One interaction has one implementation. Pages compose components; they do not copy DOM, rebuild controls, or fork a component for a single page.
+
+- If a page needs a second table, extend `RecordTable` instead of writing `<table>`.
+- Express variants through props, not page-level class overrides.
+- Record exceptions in the registry changelog.
+
+## 2. Behavior and style split
+
+Behavior belongs to Radix primitives; visuals belong to tokens and `kern.css`. Components own semantics, state, and composition.
+
+| Layer | Owns | Does not own |
+|---|---|---|
+| Radix primitives | Focus, keys, ARIA, portal | Color, spacing |
+| `packages/kern-ui/src` components | Semantics, state, accessible names | Requests, routing |
+| `kern.css` | Token-driven visuals | Component state machine |
+
+## 3. Dependencies point inward
+
+`packages/kern-ui/src` never imports router, store, query, i18n, or api. Copy comes from `KernProvider`; data comes from the page.
+
+This keeps components independently testable and prevents the library from coupling to one console.
+
+## 4. Density first
+
+Consoles are built for scanning and batch actions. Prefer tight rows, single-layer borders, and few shadows over decorative whitespace.
+
+- Keep the first data row within 430px on list pages.
+- Do not nest cards; separate sections with headings and rules.
+- Keep one primary action per screen.
+
+## 5. Accessible by default
+
+Accessibility is part of the contract, not a cleanup pass.
+
+- Every control has a role, key contract, and accessible name.
+- Focus is visible, predictable, and returned on close.
+- Errors are explained in text, not color alone.
+
+## 6. Docs are the contract
+
+Component, API, demos, bilingual docs, tests, and visual baselines ship together. A component without docs is unfinished.
+
+## Action hierarchy
+
+At most one primary action; secondary actions use default; low-frequency actions use text; only one solid destructive action per screen.
+
+<Demo id="trigger/variant" />
+
+## Trade-off checklist
+
+1. Can existing props express this?
+2. Does the new state affect keyboard or screen readers?
+3. Did we introduce a business dependency?
+4. Do docs, demos, and tests ship in the same PR?
+
+## Verify
+
+- `npm run check:kern`
+- `npm run test`
+- `npm run test:e2e -- a11y`

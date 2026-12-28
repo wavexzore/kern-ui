@@ -1,0 +1,10 @@
+services:
+  kern-ui:
+    image: ${IMAGE_REPO:-kern-ui}:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${CONTAINER_NAME:-kern-ui}
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8080}:80"

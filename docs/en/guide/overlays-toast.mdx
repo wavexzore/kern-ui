@@ -1,0 +1,59 @@
+# Overlays & toasts
+
+Choose the layer before the component: inline explanation uses `InlineAlert`, short feedback uses `toast`, confirmation uses `confirm`, and only complex forms need `Modal`.
+
+## Selection table
+
+| Situation | Component | Blocking |
+|---|---|---|
+| Field error, inline note | `InlineAlert` | No |
+| Saved, copied | `toast` | No |
+| Delete, unsaved leave | `confirm` | Yes |
+| Create, edit, many fields | `Modal` | Yes |
+
+## Modal
+
+- Title is required; description states the consequence.
+- Head and foot stay fixed; body scrolls. Never place actions in the body.
+- Only `md` (560) and `lg` (880) widths.
+- `busy` locks the mask and close, not body scroll.
+
+<Demo id="modal/basic" />
+
+## Focus rules
+
+1. Move focus to the first control or the title on open.
+2. Tab cycles inside; the background root is `inert`.
+3. Esc closes unless busy.
+4. Return focus to the trigger on close.
+
+## confirm
+
+`confirm` returns a Promise and only closes after async `onConfirm` succeeds; failure keeps it open with a message.
+
+```tsx
+if (await confirm({ title: 'Delete this key?', tone: 'danger', onConfirm: remove })) {
+  toast.success('Deleted')
+}
+```
+
+## Toast
+
+- At most three; the rest queue.
+- Same id updates instead of appending.
+- Success/info use `role="status"`; errors use `role="alert"`.
+- Width caps at 380 and adapts on mobile.
+- Hover or focus pauses auto-dismiss.
+
+<Demo id="toast/basic" />
+
+## Copy
+
+Titles name the action and object; body states the consequence. Avoid "Are you sure?"; write "The key stops working immediately and cannot be restored."
+
+## Verify
+
+- Background cannot receive focus.
+- Esc and the close button behave the same.
+- Busy prevents duplicate submit.
+- Focus returns on close.

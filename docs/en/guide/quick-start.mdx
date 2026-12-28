@@ -1,0 +1,88 @@
+# Quick start
+
+Build a working page in five minutes: install, mount the provider, import components, compose.
+
+## Environment
+
+- Node.js 20+
+- npm 10+
+- Chromium (install before the first visual run)
+
+```bash
+npm install
+npx playwright install chromium
+npm run dev
+```
+
+Default URL: `http://localhost:5173`.
+
+## Mount the provider
+
+`KernProvider` injects locale and every built-in label. The app root must wrap it; otherwise components fall back to English with a warning.
+
+```tsx
+import { KernProvider, ToastProvider, ConfirmProvider } from 'kern-ui'
+
+createRoot(el).render(
+  <KernProvider locale="zh-CN">
+    <ToastProvider>
+      <ConfirmProvider>
+        <App />
+      </ConfirmProvider>
+    </ToastProvider>
+  </KernProvider>,
+)
+```
+
+The style entry needs two imports in fixed order:
+
+```css
+@layer base, components;
+@import './styles/tokens.css';
+@import './kern/kern.css';
+```
+
+## First page
+
+```tsx
+import { PageHeader, Panel, FormField, TextField, Trigger, toast } from 'kern-ui'
+
+export function ProjectPage() {
+  return (
+    <div className="kern-content">
+      <PageHeader title="New project" description="Configure members and quota after creation." />
+      <Panel title="Basics">
+        <FormField label="Project name" required>
+          <TextField placeholder="e.g. production gateway" />
+        </FormField>
+        <Trigger onClick={() => toast.success('Created')}>Create</Trigger>
+      </Panel>
+    </div>
+  )
+}
+```
+
+<Demo id="trigger/basic" />
+
+## Import rules
+
+1. Import from `kern-ui` only; never deep-import `components/`.
+2. Pages contain no native `button/table/input/select/dialog`.
+3. Keep requests in the page or feature, not in components.
+4. Built-in copy comes from provider labels; page-specific copy may live in the page.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Local preview |
+| `npm run test` | Unit and behavior tests |
+| `npm run check:kern` | Bare-control and hex gate |
+| `npm run test:e2e -- a11y` | axe scan |
+| `npm run build` | Production build |
+
+## Next
+
+- Read [Design principles](/guide/design-principles) and [Tokens](/guide/tokens).
+- Pick components from the [overview](/guide/components).
+- Run the full suite before shipping; see [Testing](/guide/testing).

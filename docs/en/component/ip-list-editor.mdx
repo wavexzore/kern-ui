@@ -1,0 +1,35 @@
+# IP list editor
+
+Maintain a list of IPv4 addresses or CIDR ranges, such as allowlists and blocklists. Supports inline editing, bulk paste, format and duplicate validation, with errors mapped to specific rows.
+
+## When to use
+
+- When maintaining a list of IPv4 addresses or CIDR ranges.
+- When pasting multiple addresses from a table, log, or ticket.
+- When duplicate and invalid entries need immediate inline feedback.
+
+## Basic usage
+
+<Demo id="basic" />
+
+## Variants
+
+<Demo id="variant" />
+
+## API
+
+<ApiTable slug="ip-list-editor" />
+
+## Accessibility
+
+- role: `group`
+- keyboard: Tab, ↑↓, Enter
+- labels: label
+
+## Token
+
+Uses `packages/kern-ui/src/styles/tokens.css` only; no hex or inline colors.
+
+## Changelog
+
+- 0.1.0: initial.

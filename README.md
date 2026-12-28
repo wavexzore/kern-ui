@@ -1,11 +1,19 @@
 # Kern UI 组件库
 
-独立的 UI 组件工程，目标是沉淀一整套可复用组件与组件指南，供 `AIProxyV3/web2` 等控制台迁移使用。详细方案、契约和验证记录在 `docs/todo/kern-ui-组件库与组件指南/`。
+Kern UI 是一个独立的 UI 组件工程，采用 npm workspaces 分为「代码」和「文档/样例」两部分，目录布局参考 Element Plus：
+
+| 目录 | 角色 | 内容 |
+|---|---|---|
+| `packages/kern-ui/` | **代码** | 可复用组件库（包名 `kern-ui`）：组件、tokens、API 契约、registry、单元/行为测试 |
+| `docs/` | **文档与样例** | 文档站（`docs/` workspace，包名 `kern-ui-docs`）：`docs/zh-CN`、`docs/en` 双语文档，`docs/examples` 可运行 demo，65 个样例页、e2e 基线、截图脚本 |
+| `docs/todo/kern-ui-组件库与组件指南/` | 设计文档 | 方案、契约与验证记录（历史文档中的 `src/kern` / `src/guide` 为拆分前路径） |
+
+组件库供 `AIProxyV3/web2` 等控制台迁移使用。
 
 ## 与 `AIProxyV3` 的关系
 
-- 本仓库只负责组件、文档与门禁，不接后端。
-- 业务控制台仍由 `AIProxyV3/web2` 承载；迁移时从本仓库导入组件。
+- `packages/kern-ui` 只负责组件与 API 契约，不接后端、不依赖文档样例工程。
+- 业务控制台仍由 `AIProxyV3/web2` 承载；迁移时通过 `kern-ui` 包导入组件。
 - `web2` 的 classic `/guide/components*` 已 redirect 到旧指南 `/guide`。
 
 ## 命名
@@ -16,42 +24,93 @@
 
 ## 命令
 
+在仓库根目录执行（统一代理到对应 workspace）：
+
 ```bash
 npm install
 npm run dev          # http://localhost:5173
 npm run lint
-npm run test
+npm run test         # 依次运行 kern-ui 与 docs 的 vitest
+npm run typecheck
 npm run gen:demos    # 重新生成 demo 索引
-npm run check:kern     # 扫描页面裸控件与 hex（`check:ui` 为兼容别名）
+npm run check:kern   # 扫描样例页面裸控件与 hex（check:ui 为兼容别名）
 npm run test:e2e -- a11y
 npm run test:e2e -- visual
 npm run build
 ```
 
+也可以只跑某一个 workspace：
+
+```bash
+npm run test -w packages/kern-ui
+npm run test -w docs
+npm run build -w docs
+```
+
 首次跑视觉测试前先安装浏览器：`npx playwright install chromium`。
+
+## Docker 部署与升级
+
+部署文件：`Dockerfile`、`docker/nginx.conf`、`.dockerignore`、`docker-compose.yml`、`scripts/docker-deploy.sh`。镜像内由 Nginx 托管 `docs/dist` 静态站点，支持 React Router SPA 回退与 `/healthz` 健康检查。
+
+```bash
+# 一键部署（默认端口 8080）
+./scripts/docker-deploy.sh deploy
+
+# 指定端口
+HOST_PORT=80 ./scripts/docker-deploy.sh deploy
+
+# 一键升级（构建新版本并切换容器，失败自动回滚到 :previous）
+./scripts/docker-upgrade.sh
+# 等价于
+./scripts/docker-deploy.sh upgrade
+
+# 回滚到上一版本
+./scripts/docker-deploy.sh rollback
+
+# 查看状态 / 日志 / 停止并删除容器
+./scripts/docker-deploy.sh status
+./scripts/docker-deploy.sh logs
+./scripts/docker-deploy.sh down
+```
+
+常用环境变量：`HOST_PORT`（默认 `8080`）、`CONTAINER_NAME`（默认 `kern-ui`）、`IMAGE_REPO`（默认 `kern-ui`）、`IMAGE_TAG`（默认 `<时间>-<git short sha>`）、`HEALTH_TIMEOUT`（默认 `60` 秒）、`DOCKER_BUILD_FLAGS`（如 `--pull`）。升级成功后镜像标签为 `kern-ui:<IMAGE_TAG>` 与 `kern-ui:latest`，旧版本保留为 `kern-ui:previous`。
+
+也可直接用 Compose 手动部署：
+
+```bash
+docker compose up -d --build
+```
 
 ## 结构
 
 | 路径 | 用途 |
 |---|---|
-| `src/styles/tokens.css` | 唯一 token 源 |
-| `src/kern` | 唯一组件实现层；页面禁止重写控件 |
-| `src/kern/registry.ts` | 组件元数据与文档索引 |
-| `src/kern/api/*.api.ts` | 手写 API 契约，供文档与契约测试 |
-| `src/guide` | 46 个文档页、demo、双语内容 |
-| `src/pages` | 66 个样例页（list/detail/settings/analytics/form） |
-| `e2e` | axe 与三档视觉/溢出基线 |
-| `scripts` | demo 索引生成、`check:kern` 门禁 |
+| `packages/kern-ui/src/styles/tokens.css` | 唯一 token 源 |
+| `packages/kern-ui/src/components` | 唯一组件实现层；页面禁止重写控件 |
+| `packages/kern-ui/src/api/*.api.ts` | 手写 API 契约，供文档与契约测试 |
+| `packages/kern-ui/src/registry.ts` | 组件元数据与文档索引 |
+| `packages/kern-ui/src/__tests__` | 组件行为测试、API 契约测试、registry 测试 |
+| `docs/zh-CN/component/*.mdx` | 34 个组件中文文档 |
+| `docs/zh-CN/guide/*.mdx` | 11 篇中文指南（设计原则、tokens、快速开始等） |
+| `docs/en/component/*.mdx`、`docs/en/guide/*.mdx` | 英文文档（与中文 parity） |
+| `docs/examples/<slug>/*.demo.tsx` | 68 个可运行 demo（组件文档引用） |
+| `docs/src/guide/loader.ts` | MDX 文档 loader（按语言加载 `docs/zh-CN`、`docs/en`） |
+| `docs/src/pages` | 65 个样例页（list/detail/settings/analytics/form）+ 组件库首页 |
+| `docs/src/components/DocsShell.tsx` | 文档站壳层：顶部导航、分类侧栏、移动端抽屉 |
+| `docs/src/guide/__tests__` | 文档完整性、双语 parity、demo 冒烟、覆盖度测试 |
+| `docs/e2e` | axe 与三档视觉/溢出基线 |
+| `docs/scripts` | demo 索引生成、`check:kern` 门禁 |
 
 ## 边界
 
-- 组件不得 import router/store/query/i18n/api；文案通过 `KernProvider` labels 注入。
-- 页面只组合 `@/kern`，不得出现裸 `button/table/input/select/dialog`、`window.confirm` 或 hex。
-- 新组件先提 RFC（`docs/.../12-新组件RFC模板.md`），再改 `07` API，最后实现。
+- `packages/kern-ui` 不得 import router/store/query/i18n/api，也不得依赖 `docs/`；文案通过 `KernProvider` labels 注入。
+- 样例页面只从 `kern-ui` 包入口组合组件，禁止深导入 `components/`，不得出现裸 `button/table/input/select/dialog`、`window.confirm` 或 hex。
+- 新组件先提 RFC（`docs/todo/.../12-新组件RFC模板.md`），再改 `07` API，最后实现。
 - 文档与组件同 PR；zh/en 必须 parity；每个组件 ≥2 demo、≥1 测试、三档基线。
 
 ## 已知限制
 
-- 66 页为同构样例 fixtures，真实业务数据/权限接线未在本功能内完成。
+- 65 个业务页为同构样例 fixtures，真实业务数据/权限接线未在本功能内完成。
 - 无暗色；通用 `Drawer` 属 P2。
 - MDX 与视觉基线依赖本地构建链。

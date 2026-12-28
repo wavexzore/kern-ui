@@ -1,0 +1,70 @@
+# 数据表格
+
+`RecordTable` 负责语义表格、排序、选择、空态与横向滚动；数据请求、分页状态与权限留在页面。
+
+## 最小用法
+
+```tsx
+<RecordTable
+  caption="成员列表"
+  rows={rows}
+  columns={columns}
+  rowKey={(r) => r.id}
+  rowHeaderKey="name"
+/>
+```
+
+- `caption` 必填，默认视觉隐藏，但读屏可读。
+- `rowHeaderKey` 指定行标题列，输出 `th scope="row"`。
+- 列定义使用 `RecordColumn`，不要传 React 节点数组。
+
+<Demo id="record-table/basic" />
+
+## 列与对齐
+
+| 内容 | 对齐 | 宽度 |
+|---|---|---|
+| 名称、状态 | 左 | 自适应 |
+| 金额、数量 | 右 | 固定 |
+| 时间 | 左 | 固定，等宽 |
+| 操作 | 右 | sticky |
+
+数字列使用 `--mono`，空值统一显示 `—`。
+
+## 选择与批量
+
+- 只有需要批量动作时才开启 `selectable`。
+- 表头复选框支持全选、半选与清空。
+- 选中后显示 `BulkActionBar`，Esc 可清空。
+- 跨页选择由页面保存 `Set`，组件只发事件。
+
+<Demo id="record-table/variant" />
+
+## 排序
+
+排序受控。页面用 `stableSort` 保留相等项原顺序，并把 `aria-sort` 交给组件。
+
+```tsx
+const sorted = stableSort(rows, sort, (r, key) => r[key])
+```
+
+## 分页、空态与加载
+
+- 分页固定在表格底部，越页自动钳制。
+- 无数据用 `EmptyState kind="empty"`；无匹配用 `no-match`。
+- 加载中保留表头与行高，使用 `loading`，不要塌陷。
+
+<Demo id="pagination/basic" />
+
+## 移动端
+
+- 表格允许横向滚动，页面不得整体溢出。
+- 操作列 sticky 在右侧，最多两个直显动作。
+- 次要动作收进 `RowActionMenu`。
+
+## 验收
+
+- caption 与 scope 正确。
+- 键盘可达表头排序与行操作。
+- 三档宽度无页面级横向溢出。
+- 空、忙、越页三态都有说明。
