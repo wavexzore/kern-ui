@@ -55,7 +55,7 @@ jobs:
   visual:
     name: 视觉基线（chromium / macOS）
     needs: gates
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
