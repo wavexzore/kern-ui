@@ -1,0 +1,73 @@
+{
+  "$schema": "kern-token-set/v1",
+  "note": "唯一真相。改这里，然后 npm run tokens:build；禁止手改 packages/kern-ui/src/styles/tokens.css。",
+  "tokens": [
+    { "name": "--bg", "group": "surface", "type": "color", "value": "#ffffff" },
+    { "name": "--screen", "group": "surface", "type": "color", "value": "#fafafa" },
+    { "name": "--card", "group": "surface", "type": "color", "value": "#ffffff" },
+    { "name": "--well", "group": "surface", "type": "color", "value": "#f4f4f4" },
+    { "name": "--side", "group": "surface", "type": "color", "value": "#fafafa" },
+
+    { "name": "--line", "group": "line", "type": "color", "value": "#e7e7e7" },
+    { "name": "--line-strong", "group": "line", "type": "color", "value": "#d4d4d4" },
+
+    { "name": "--ink", "group": "ink", "type": "color", "value": "#171717" },
+    { "name": "--ink-strong", "group": "ink", "type": "color", "value": "#0a0a0a" },
+    { "name": "--ink-2", "group": "ink", "type": "color", "value": "#454545" },
+    { "name": "--ink-3", "group": "ink", "type": "color", "value": "#6b6b6b" },
+
+    { "name": "--accent", "group": "accent", "type": "color", "value": "#0a0a0a" },
+    { "name": "--accent-soft", "group": "accent", "type": "color", "value": "#f2f2f2" },
+    { "name": "--on-accent", "group": "accent", "type": "color", "value": "#ffffff" },
+    { "name": "--on-accent-line", "group": "accent", "type": "color", "value": "rgba(255,255,255,.3)" },
+
+    { "name": "--danger", "group": "signal", "type": "color", "value": "#0a0a0a" },
+    { "name": "--warning", "group": "signal", "type": "color", "value": "#3a3a3a" },
+    { "name": "--info", "group": "signal", "type": "color", "value": "#6b6b6b" },
+    { "name": "--signal", "group": "signal", "type": "color", "value": "#b23a22" },
+    { "name": "--on-signal", "group": "signal", "type": "color", "value": "#ffffff" },
+    { "name": "--threshold", "group": "signal", "type": "color", "value": "#a16207" },
+    { "name": "--row-selected", "group": "signal", "type": "color", "value": "#f1f1f1" },
+    { "name": "--scrim", "group": "surface", "type": "color", "value": "rgba(0,0,0,.32)" },
+
+    { "name": "--focus-ring", "group": "focus", "type": "color", "value": "#0a0a0a" },
+    { "name": "--selection", "group": "focus", "type": "color", "value": "#dcdcdc" },
+
+    { "name": "--sans", "group": "font", "type": "fontFamily", "value": "\"SF Pro Text\",-apple-system,\"PingFang SC\",\"HarmonyOS Sans SC\",\"MiSans\",\"Noto Sans SC\",system-ui,sans-serif" },
+    { "name": "--serif", "group": "font", "type": "fontFamily", "value": "\"Songti SC\",\"Noto Serif SC\",\"Source Han Serif SC\",\"STSong\",serif" },
+    { "name": "--mono", "group": "font", "type": "fontFamily", "value": "\"SF Mono\",\"JetBrains Mono\",\"Menlo\",\"Consolas\",monospace" },
+
+    { "name": "--font-2xs", "group": "fontSize", "type": "dimension", "value": "9.5px" },
+    { "name": "--font-xs", "group": "fontSize", "type": "dimension", "value": "10.5px" },
+    { "name": "--font-sm", "group": "fontSize", "type": "dimension", "value": "11px" },
+    { "name": "--font-meta", "group": "fontSize", "type": "dimension", "value": "12.5px" },
+    { "name": "--font-md", "group": "fontSize", "type": "dimension", "value": "13.5px" },
+    { "name": "--font-body", "group": "fontSize", "type": "dimension", "value": "14.5px" },
+    { "name": "--font-panel", "group": "fontSize", "type": "dimension", "value": "18.5px" },
+    { "name": "--font-dialog", "group": "fontSize", "type": "dimension", "value": "22px" },
+    { "name": "--font-h1", "group": "fontSize", "type": "dimension", "value": "35px" },
+
+    { "name": "--size-control", "group": "size", "type": "dimension", "value": "34px" },
+    { "name": "--size-control-sm", "group": "size", "type": "dimension", "value": "28px" },
+    { "name": "--size-control-lg", "group": "size", "type": "dimension", "value": "40px" },
+    { "name": "--size-row", "group": "size", "type": "dimension", "value": "52px" },
+    { "name": "--size-head", "group": "size", "type": "dimension", "value": "38px" },
+
+    { "name": "--space-1", "group": "space", "type": "dimension", "value": "4px" },
+    { "name": "--space-2", "group": "space", "type": "dimension", "value": "8px" },
+    { "name": "--space-3", "group": "space", "type": "dimension", "value": "12px" },
+    { "name": "--space-4", "group": "space", "type": "dimension", "value": "16px" },
+    { "name": "--space-5", "group": "space", "type": "dimension", "value": "20px" },
+    { "name": "--space-6", "group": "space", "type": "dimension", "value": "24px" },
+    { "name": "--space-8", "group": "space", "type": "dimension", "value": "32px" },
+
+    { "name": "--radius", "group": "shape", "type": "dimension", "value": "0" },
+    { "name": "--shadow-overlay", "group": "shape", "type": "shadow", "value": "0 18px 48px rgba(0,0,0,.10)" },
+    { "name": "--shadow-savebar", "group": "shape", "type": "shadow", "value": "0 6px 24px rgba(0,0,0,.08)" },
+    { "name": "--shadow-window", "group": "shape", "type": "shadow", "value": "0 24px 70px rgba(0,0,0,.08)" },
+    { "name": "--shadow-float", "group": "shape", "type": "shadow", "value": "0 12px 34px rgba(0,0,0,.08)" },
+
+    { "name": "--duration", "group": "motion", "type": "duration", "value": "140ms" },
+    { "name": "--ease", "group": "motion", "type": "cubicBezier", "value": "cubic-bezier(.2,.7,.3,1)" }
+  ]
+}

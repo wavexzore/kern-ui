@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./registry": "./src/registry.ts",
+    "./tokens": "./src/styles/tokens.ts",
     "./kern.css": "./src/kern.css",
     "./styles/*": "./src/styles/*"
   },

@@ -1,0 +1,611 @@
+{
+  "note": "Figma Variables 导入清单，由 tokens/core.json 生成。变量名以 collection 名称为命名空间。",
+  "generatedFrom": "tokens/core.json",
+  "count": 56,
+  "collections": [
+    {
+      "name": "Surface",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "bg",
+          "type": "COLOR",
+          "cssVar": "--bg",
+          "hex": "#ffffff",
+          "value": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        },
+        {
+          "name": "screen",
+          "type": "COLOR",
+          "cssVar": "--screen",
+          "hex": "#fafafa",
+          "value": {
+            "r": 0.9803921568627451,
+            "g": 0.9803921568627451,
+            "b": 0.9803921568627451,
+            "a": 1
+          }
+        },
+        {
+          "name": "card",
+          "type": "COLOR",
+          "cssVar": "--card",
+          "hex": "#ffffff",
+          "value": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        },
+        {
+          "name": "well",
+          "type": "COLOR",
+          "cssVar": "--well",
+          "hex": "#f4f4f4",
+          "value": {
+            "r": 0.9568627450980393,
+            "g": 0.9568627450980393,
+            "b": 0.9568627450980393,
+            "a": 1
+          }
+        },
+        {
+          "name": "side",
+          "type": "COLOR",
+          "cssVar": "--side",
+          "hex": "#fafafa",
+          "value": {
+            "r": 0.9803921568627451,
+            "g": 0.9803921568627451,
+            "b": 0.9803921568627451,
+            "a": 1
+          }
+        },
+        {
+          "name": "scrim",
+          "type": "COLOR",
+          "cssVar": "--scrim",
+          "hex": "rgba(0,0,0,.32)",
+          "value": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.32
+          }
+        }
+      ]
+    },
+    {
+      "name": "Line",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "line",
+          "type": "COLOR",
+          "cssVar": "--line",
+          "hex": "#e7e7e7",
+          "value": {
+            "r": 0.9058823529411765,
+            "g": 0.9058823529411765,
+            "b": 0.9058823529411765,
+            "a": 1
+          }
+        },
+        {
+          "name": "line-strong",
+          "type": "COLOR",
+          "cssVar": "--line-strong",
+          "hex": "#d4d4d4",
+          "value": {
+            "r": 0.8313725490196079,
+            "g": 0.8313725490196079,
+            "b": 0.8313725490196079,
+            "a": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ink",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "ink",
+          "type": "COLOR",
+          "cssVar": "--ink",
+          "hex": "#171717",
+          "value": {
+            "r": 0.09019607843137255,
+            "g": 0.09019607843137255,
+            "b": 0.09019607843137255,
+            "a": 1
+          }
+        },
+        {
+          "name": "ink-strong",
+          "type": "COLOR",
+          "cssVar": "--ink-strong",
+          "hex": "#0a0a0a",
+          "value": {
+            "r": 0.0392156862745098,
+            "g": 0.0392156862745098,
+            "b": 0.0392156862745098,
+            "a": 1
+          }
+        },
+        {
+          "name": "ink-2",
+          "type": "COLOR",
+          "cssVar": "--ink-2",
+          "hex": "#454545",
+          "value": {
+            "r": 0.27058823529411763,
+            "g": 0.27058823529411763,
+            "b": 0.27058823529411763,
+            "a": 1
+          }
+        },
+        {
+          "name": "ink-3",
+          "type": "COLOR",
+          "cssVar": "--ink-3",
+          "hex": "#6b6b6b",
+          "value": {
+            "r": 0.4196078431372549,
+            "g": 0.4196078431372549,
+            "b": 0.4196078431372549,
+            "a": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accent",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "accent",
+          "type": "COLOR",
+          "cssVar": "--accent",
+          "hex": "#0a0a0a",
+          "value": {
+            "r": 0.0392156862745098,
+            "g": 0.0392156862745098,
+            "b": 0.0392156862745098,
+            "a": 1
+          }
+        },
+        {
+          "name": "accent-soft",
+          "type": "COLOR",
+          "cssVar": "--accent-soft",
+          "hex": "#f2f2f2",
+          "value": {
+            "r": 0.9490196078431372,
+            "g": 0.9490196078431372,
+            "b": 0.9490196078431372,
+            "a": 1
+          }
+        },
+        {
+          "name": "on-accent",
+          "type": "COLOR",
+          "cssVar": "--on-accent",
+          "hex": "#ffffff",
+          "value": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        },
+        {
+          "name": "on-accent-line",
+          "type": "COLOR",
+          "cssVar": "--on-accent-line",
+          "hex": "rgba(255,255,255,.3)",
+          "value": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Signal",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "danger",
+          "type": "COLOR",
+          "cssVar": "--danger",
+          "hex": "#0a0a0a",
+          "value": {
+            "r": 0.0392156862745098,
+            "g": 0.0392156862745098,
+            "b": 0.0392156862745098,
+            "a": 1
+          }
+        },
+        {
+          "name": "warning",
+          "type": "COLOR",
+          "cssVar": "--warning",
+          "hex": "#3a3a3a",
+          "value": {
+            "r": 0.22745098039215686,
+            "g": 0.22745098039215686,
+            "b": 0.22745098039215686,
+            "a": 1
+          }
+        },
+        {
+          "name": "info",
+          "type": "COLOR",
+          "cssVar": "--info",
+          "hex": "#6b6b6b",
+          "value": {
+            "r": 0.4196078431372549,
+            "g": 0.4196078431372549,
+            "b": 0.4196078431372549,
+            "a": 1
+          }
+        },
+        {
+          "name": "signal",
+          "type": "COLOR",
+          "cssVar": "--signal",
+          "hex": "#b23a22",
+          "value": {
+            "r": 0.6980392156862745,
+            "g": 0.22745098039215686,
+            "b": 0.13333333333333333,
+            "a": 1
+          }
+        },
+        {
+          "name": "on-signal",
+          "type": "COLOR",
+          "cssVar": "--on-signal",
+          "hex": "#ffffff",
+          "value": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        },
+        {
+          "name": "threshold",
+          "type": "COLOR",
+          "cssVar": "--threshold",
+          "hex": "#a16207",
+          "value": {
+            "r": 0.6313725490196078,
+            "g": 0.3843137254901961,
+            "b": 0.027450980392156862,
+            "a": 1
+          }
+        },
+        {
+          "name": "row-selected",
+          "type": "COLOR",
+          "cssVar": "--row-selected",
+          "hex": "#f1f1f1",
+          "value": {
+            "r": 0.9450980392156862,
+            "g": 0.9450980392156862,
+            "b": 0.9450980392156862,
+            "a": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Focus",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "focus-ring",
+          "type": "COLOR",
+          "cssVar": "--focus-ring",
+          "hex": "#0a0a0a",
+          "value": {
+            "r": 0.0392156862745098,
+            "g": 0.0392156862745098,
+            "b": 0.0392156862745098,
+            "a": 1
+          }
+        },
+        {
+          "name": "selection",
+          "type": "COLOR",
+          "cssVar": "--selection",
+          "hex": "#dcdcdc",
+          "value": {
+            "r": 0.8627450980392157,
+            "g": 0.8627450980392157,
+            "b": 0.8627450980392157,
+            "a": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Font family",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "sans",
+          "type": "STRING",
+          "cssVar": "--sans",
+          "value": "\"SF Pro Text\",-apple-system,\"PingFang SC\",\"HarmonyOS Sans SC\",\"MiSans\",\"Noto Sans SC\",system-ui,sans-serif"
+        },
+        {
+          "name": "serif",
+          "type": "STRING",
+          "cssVar": "--serif",
+          "value": "\"Songti SC\",\"Noto Serif SC\",\"Source Han Serif SC\",\"STSong\",serif"
+        },
+        {
+          "name": "mono",
+          "type": "STRING",
+          "cssVar": "--mono",
+          "value": "\"SF Mono\",\"JetBrains Mono\",\"Menlo\",\"Consolas\",monospace"
+        }
+      ]
+    },
+    {
+      "name": "Type scale",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "font-2xs",
+          "type": "FLOAT",
+          "cssVar": "--font-2xs",
+          "value": 9.5,
+          "unit": "px"
+        },
+        {
+          "name": "font-xs",
+          "type": "FLOAT",
+          "cssVar": "--font-xs",
+          "value": 10.5,
+          "unit": "px"
+        },
+        {
+          "name": "font-sm",
+          "type": "FLOAT",
+          "cssVar": "--font-sm",
+          "value": 11,
+          "unit": "px"
+        },
+        {
+          "name": "font-meta",
+          "type": "FLOAT",
+          "cssVar": "--font-meta",
+          "value": 12.5,
+          "unit": "px"
+        },
+        {
+          "name": "font-md",
+          "type": "FLOAT",
+          "cssVar": "--font-md",
+          "value": 13.5,
+          "unit": "px"
+        },
+        {
+          "name": "font-body",
+          "type": "FLOAT",
+          "cssVar": "--font-body",
+          "value": 14.5,
+          "unit": "px"
+        },
+        {
+          "name": "font-panel",
+          "type": "FLOAT",
+          "cssVar": "--font-panel",
+          "value": 18.5,
+          "unit": "px"
+        },
+        {
+          "name": "font-dialog",
+          "type": "FLOAT",
+          "cssVar": "--font-dialog",
+          "value": 22,
+          "unit": "px"
+        },
+        {
+          "name": "font-h1",
+          "type": "FLOAT",
+          "cssVar": "--font-h1",
+          "value": 35,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "size-control",
+          "type": "FLOAT",
+          "cssVar": "--size-control",
+          "value": 34,
+          "unit": "px"
+        },
+        {
+          "name": "size-control-sm",
+          "type": "FLOAT",
+          "cssVar": "--size-control-sm",
+          "value": 28,
+          "unit": "px"
+        },
+        {
+          "name": "size-control-lg",
+          "type": "FLOAT",
+          "cssVar": "--size-control-lg",
+          "value": 40,
+          "unit": "px"
+        },
+        {
+          "name": "size-row",
+          "type": "FLOAT",
+          "cssVar": "--size-row",
+          "value": 52,
+          "unit": "px"
+        },
+        {
+          "name": "size-head",
+          "type": "FLOAT",
+          "cssVar": "--size-head",
+          "value": 38,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "name": "Space",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "space-1",
+          "type": "FLOAT",
+          "cssVar": "--space-1",
+          "value": 4,
+          "unit": "px"
+        },
+        {
+          "name": "space-2",
+          "type": "FLOAT",
+          "cssVar": "--space-2",
+          "value": 8,
+          "unit": "px"
+        },
+        {
+          "name": "space-3",
+          "type": "FLOAT",
+          "cssVar": "--space-3",
+          "value": 12,
+          "unit": "px"
+        },
+        {
+          "name": "space-4",
+          "type": "FLOAT",
+          "cssVar": "--space-4",
+          "value": 16,
+          "unit": "px"
+        },
+        {
+          "name": "space-5",
+          "type": "FLOAT",
+          "cssVar": "--space-5",
+          "value": 20,
+          "unit": "px"
+        },
+        {
+          "name": "space-6",
+          "type": "FLOAT",
+          "cssVar": "--space-6",
+          "value": 24,
+          "unit": "px"
+        },
+        {
+          "name": "space-8",
+          "type": "FLOAT",
+          "cssVar": "--space-8",
+          "value": 32,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "name": "Shape",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "radius",
+          "type": "FLOAT",
+          "cssVar": "--radius",
+          "value": 0,
+          "unit": "px"
+        },
+        {
+          "name": "shadow-overlay",
+          "type": "STRING",
+          "cssVar": "--shadow-overlay",
+          "value": "0 18px 48px rgba(0,0,0,.10)"
+        },
+        {
+          "name": "shadow-savebar",
+          "type": "STRING",
+          "cssVar": "--shadow-savebar",
+          "value": "0 6px 24px rgba(0,0,0,.08)"
+        },
+        {
+          "name": "shadow-window",
+          "type": "STRING",
+          "cssVar": "--shadow-window",
+          "value": "0 24px 70px rgba(0,0,0,.08)"
+        },
+        {
+          "name": "shadow-float",
+          "type": "STRING",
+          "cssVar": "--shadow-float",
+          "value": "0 12px 34px rgba(0,0,0,.08)"
+        }
+      ]
+    },
+    {
+      "name": "Motion",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "duration",
+          "type": "STRING",
+          "cssVar": "--duration",
+          "value": "140ms"
+        },
+        {
+          "name": "ease",
+          "type": "STRING",
+          "cssVar": "--ease",
+          "value": "cubic-bezier(.2,.7,.3,1)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,25 +1,42 @@
 # Tokens
 
-Every color, font size, spacing, focus, and size value comes from `packages/kern-ui/src/styles/tokens.css`. Components never hardcode hex; pages never override token values.
+The source is `tokens/core.json`. Both `packages/kern-ui/src/styles/tokens.css` and `tokens.ts` are generated from it — never edit the generated files by hand. Components never hardcode hex/rgba; pages never override token values.
+
+## Three outputs
+
+| Output | Path | Use |
+|---|---|---|
+| CSS variables | `packages/kern-ui/src/styles/tokens.css` | Consumed via `var(--*)` |
+| TS constants | `packages/kern-ui/src/styles/tokens.ts` | Scripts and charts needing real values |
+| Figma manifest | `build/figma/variables.json` | Import into Figma Variables |
+
+```bash
+npm run tokens:build   # rebuild all three outputs after editing core.json
+npm run tokens:check   # verify source, outputs, and raw colors (runs before npm test)
+```
 
 ## Token groups
 
 | Group | Examples | Use |
 |---|---|---|
-| Surfaces | `--bg` `--screen` `--card` `--well` | Page, card, inset areas |
+| Surfaces | `--bg` `--screen` `--card` `--well` `--side` `--scrim` | Page, card, inset areas, scrim |
 | Lines | `--line` `--line-strong` | Dividers, control borders |
 | Text | `--ink` `--ink-2` `--ink-3` | Primary, secondary, meta |
-| Signals | `--signal` `--threshold` | Solid destructive, threshold |
+| Accent | `--accent` `--accent-soft` `--on-accent` `--on-accent-line` | Primary action, inverse text and rules |
+| Signals | `--signal` `--threshold` `--danger` `--warning` `--info` `--row-selected` | Solid destructive, threshold, selected row |
+| Focus | `--focus-ring` `--selection` | Focus ring, text selection |
 | Families | `--sans` `--serif` `--mono` | Body, headings, data |
-| Sizes | `--font-meta` `--font-md` `--font-h1` | Meta, body, page title |
+| Type scale | `--font-meta` `--font-md` `--font-h1` | Meta, body, page title |
 | Dimensions | `--size-control` `--size-row` `--size-head` | Controls, rows, header |
+| Space | `--space-1` … `--space-8` | 4–32 grid |
+| Shape | `--radius` `--shadow-overlay` `--shadow-window` `--shadow-float` | Radius, overlay elevation |
 | Motion | `--duration` `--ease` | Transition rhythm |
 
 ## Rules
 
 1. Prefer component variants over tokens: use `Trigger emphasis="solid"` for destructive actions, not page-level `--signal`.
 2. Tokens describe semantics, not screens. A new token must serve at least two components.
-3. No `#fff`, `rgb()`, or inline colors in pages.
+3. No `#fff`, `rgba()`, or inline colors in pages; propose a token for one-offs.
 4. Compose surfaces with opacity before inventing another gray.
 
 ## CSS example
@@ -41,12 +58,12 @@ Status tags use component tones; pages do not assemble colors.
 
 ## Extension process
 
-1. Explain the new token's semantics and consumers in an RFC.
-2. Add it to `tokens.css`, then update component styles.
-3. Run all three visual widths and axe.
-4. Document the old-to-new mapping.
+1. RFC the new token's semantics and at least two consumers.
+2. Add an entry to `tokens/core.json` (`name` / `group` / `type` / `value`).
+3. Run `npm run tokens:build`, then update component styles.
+4. Run all three visual widths and axe, and record the old-to-new mapping here.
 
 ## Verify
 
-- `rg "#[0-9a-fA-F]{3,8}" src` may only hit `tokens.css` and test fixtures.
+- `npm run tokens:check` passes: outputs in sync with source, zero raw colors in components and `kern.css`.
 - `npm run check:kern`

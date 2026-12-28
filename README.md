@@ -10,6 +10,18 @@ Kern UI 是一个独立的 UI 组件工程，采用 npm workspaces 分为「代�
 
 组件库供 `AIProxyV3/web2` 等控制台迁移使用。
 
+## Tokens 单一真相
+
+`tokens/core.json` 是唯一可改点，CI 门禁 `tokens:check` 保证生成物与源同步：
+
+| 生成物 | 用途 |
+|---|---|
+| `packages/kern-ui/src/styles/tokens.css` | `var(--*)` 消费 |
+| `packages/kern-ui/src/styles/tokens.ts` | 需要真值的脚本与图表 |
+| `build/figma/variables.json` | 导入 Figma Variables（collection 分组，含 hex 与 rgba） |
+
+生成物可提交但不可手改；漂移会被 `npm test` 前置拦下。
+
 ## 与 `AIProxyV3` 的关系
 
 - `packages/kern-ui` 只负责组件与 API 契约，不接后端、不依赖文档样例工程。
@@ -30,6 +42,8 @@ Kern UI 是一个独立的 UI 组件工程，采用 npm workspaces 分为「代�
 npm install
 npm run dev          # http://localhost:5173
 npm run lint
+npm run tokens:build # 由 tokens/core.json 重建 css / ts / figma 清单
+npm run tokens:check # 校验生成物同步与裸色值（npm test 已前置）
 npm run test         # 依次运行 kern-ui 与 docs 的 vitest
 npm run typecheck
 npm run gen:demos    # 重新生成 demo 索引
