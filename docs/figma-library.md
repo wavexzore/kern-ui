@@ -1,7 +1,7 @@
 # Figma 库对接
 
 文件：`Kern UI — Library` · https://www.figma.com/design/1Zuqzi81R2jlX1yln5TJc2
-版本记录：`v1.2.0 表单与浮层原语`，file_version_id `2437975758781247557`（前一版 `v1.0.0 库骨架`，`2437890576689370219`）
+版本记录：`v1.3.0 反馈与布局原语及页面模板`，file_version_id `2437987118441015650`（前一版 `v1.2.0 表单与浮层原语`，`2437975758781247557`）
 
 Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.json`、`contracts.ts`），跑绿门禁后再回填本库。
 
@@ -13,8 +13,11 @@ Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.
 | `01 基础 Foundations` | 56 个变量全部绑定为色板 / 字号标尺 / 间距标尺 |
 | `02 动作 Action` | `Trigger` 组件集（variant × size 15 变体）+ `Trigger / 状态` 集（default/hover/focus-visible/disabled/loading）+ 使用板 |
 | `03 表单 Form` | `FormField`（5 状态）`TextField` / `TextArea`（各 4 状态）`CheckBox`（5 状态）`ToggleSwitch`（5 状态）+ 使用板 |
-| `05 数据 Data` | `StatusTag` 组件集（tone 7 变体）+ 使用板 |
+| `04 布局 Layout` | `PageHeader` / `Panel` / `Toolbar` 各一母版 + 使用板 |
+| `05 数据 Data` | `StatusTag` 组件集（tone 7 变体）+ 使用板；`RecordTable`（6 状态）+ 使用板 |
+| `06 反馈 Feedback` | `InlineAlert`（tone 4 变体）+ 使用板 |
 | `07 浮层 Overlay` | `Modal`（md 560 / lg 880）+ 遮罩内使用板 |
+| `08 页面模板 Patterns` | 列表 / 详情 / 设置三套骨架（只组装原语）+ 允许与禁止说明 |
 | `09 规范` | 命名、页面与母版约定、发布五步、禁止项、变更记录 |
 | `_DRAFT` | 草稿区，产品方不得引用 |
 
@@ -22,7 +25,14 @@ Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.
 
 ## 待补
 
-- `04 布局` `06 反馈` `08 页面模板` 三页仍空；下一步 InlineAlert / RecordTable / PageHeader，最后页面模板。
+- 十页结构已全部有内容，但 34 条契约里只入库 13 条，剩 21 条待补，按页面归位：
+  - `03 表单`：combo-box / multi-combo-box / async-combo-box / radio-group / date-field
+  - `04 布局`：tab-set / bulk-action-bar / save-bar
+  - `05 数据`：metric / pagination / description-list
+  - `06 反馈`：empty-state / skeleton / toast
+  - `07 浮层`：row-action-menu / command-palette
+  - `05 数据` 或 `08`：chart-frame / qr-code-panel / file-drop-zone / code-block / ip-list-editor
+- 每个新组件都要配使用板；模板页里手搭的临时件（分页、状态徽标）等对应组件入库后替换为实例。
 - 变量目前只有 Light 单一模式；多品牌或多密度再开第二个 mode（Organization/Enterprise 档）。
 
 ## 必须在 Figma UI 里做的三件事
