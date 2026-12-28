@@ -1,7 +1,7 @@
 # Figma 库对接
 
 文件：`Kern UI — Library` · https://www.figma.com/design/1Zuqzi81R2jlX1yln5TJc2
-版本记录：`v2.1.0 图表与结构件，契约全覆盖`，file_version_id `2437993798198472306`（前一版 `v2.0.0 多选与异步组合框`，`2437992646586092847`）
+版本记录：`v2.1.1 列表模板分页换实例`，file_version_id `2438020628287548215`（前一版 `v2.1.0 图表与结构件，契约全覆盖`，`2437993798198472306`）
 
 Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.json`、`contracts.ts`），跑绿门禁后再回填本库。
 
@@ -17,7 +17,7 @@ Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.
 | `05 数据 Data` | `StatusTag`（tone 7 变体）`RecordTable`（6 状态）`Metric` `Pagination`（4 状态）`DescriptionList`（2 状态）`ChartFrame`（3 状态）`QRCodePanel`（4 状态）`FileDropZone`（5 状态）`CodeBlock`（4 状态）`IpListEditor`（6 状态）+ 三块使用板 |
 | `06 反馈 Feedback` | `InlineAlert`（tone 4 变体）+ `EmptyState`（kind 6 变体）`Skeleton`（2 状态）`Toast`（4 状态）+ 使用板 |
 | `07 浮层 Overlay` | `Modal`（md 560 / lg 880）`RowActionMenu`（3 状态）`CommandPalette`（5 状态）+ 遮罩内使用板 |
-| `08 页面模板 Patterns` | 列表 / 详情 / 设置三套骨架（只组装原语）+ 允许与禁止说明 |
+| `08 页面模板 Patterns` | 列表 / 详情 / 设置三套骨架（只组装原语，分页用 `Pagination` 实例）+ 允许与禁止说明 |
 | `09 规范` | 命名、页面与母版约定、发布五步、禁止项、变更记录 |
 | `_DRAFT` | 草稿区，产品方不得引用 |
 
@@ -35,6 +35,7 @@ Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.
 - 链接权限收到 **团队内可访问**（原为 Anyone can view），页面级编辑权仅维护者。
 - 已发布库在本文件内自动启用；外部文件需 `Assets → Enable` 后引用，品牌差异走变量 mode，不复制组件。
 - 后续改版：先改仓库跑绿门禁，再回填本库并 `Assets → Publish changes`，**每次发布都要写变更说明**。
+- 只有组件集、样式、变量变了才需要 Publish；`08 模板`这类示例框架改动只是文件版本，发布面板会显示 `Unchanged`，用 `save_file_version` 记录即可。
 
 ## 对账规则
 
