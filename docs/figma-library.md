@@ -1,7 +1,7 @@
 # Figma 库对接
 
 文件：`Kern UI — Library` · https://www.figma.com/design/1Zuqzi81R2jlX1yln5TJc2
-版本记录：`v2.0.0 多选与异步组合框`，file_version_id `2437992646586092847`（前一版 `v1.9.0 行操作与命令面板`，`2437994489680903611`）
+版本记录：`v2.1.0 图表与结构件，契约全覆盖`，file_version_id `2437995894134885110`（前一版 `v2.0.0 多选与异步组合框`，`2437992646586092847`）
 
 Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.json`、`contracts.ts`），跑绿门禁后再回填本库。
 
@@ -14,7 +14,7 @@ Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.
 | `02 动作 Action` | `Trigger` 组件集（variant × size 15 变体）+ `Trigger / 状态` 集（default/hover/focus-visible/disabled/loading）+ 使用板 |
 | `03 表单 Form` | `FormField`（5 状态）`TextField` / `TextArea`（各 4 状态）`CheckBox`（5 状态）`ToggleSwitch`（5 状态）`RadioGroup`（4 状态）`ComboBox`（6 状态）`DateField`（4 状态）`MultiComboBox`（4 状态）`AsyncComboBox`（5 状态）+ 使用板 |
 | `04 布局 Layout` | `PageHeader` / `Panel` / `Toolbar` 各一母版，`TabSet`（4 状态）`BulkActionBar`（3 状态）`SaveBar`（4 状态）+ 使用板 |
-| `05 数据 Data` | `StatusTag`（tone 7 变体）`RecordTable`（6 状态）`Metric` `Pagination`（4 状态）`DescriptionList`（2 状态）+ 两块使用板 |
+| `05 数据 Data` | `StatusTag`（tone 7 变体）`RecordTable`（6 状态）`Metric` `Pagination`（4 状态）`DescriptionList`（2 状态）`ChartFrame`（3 状态）`QRCodePanel`（4 状态）`FileDropZone`（5 状态）`CodeBlock`（4 状态）`IpListEditor`（6 状态）+ 三块使用板 |
 | `06 反馈 Feedback` | `InlineAlert`（tone 4 变体）+ `EmptyState`（kind 6 变体）`Skeleton`（2 状态）`Toast`（4 状态）+ 使用板 |
 | `07 浮层 Overlay` | `Modal`（md 560 / lg 880）`RowActionMenu`（3 状态）`CommandPalette`（5 状态）+ 遮罩内使用板 |
 | `08 页面模板 Patterns` | 列表 / 详情 / 设置三套骨架（只组装原语）+ 允许与禁止说明 |
@@ -25,8 +25,7 @@ Figma 是**视图**，不是真相源。任何改动先进仓库（`tokens/core.
 
 ## 待补
 
-- 十页结构已全部有内容，但 34 条契约里只入库 29 条，剩 5 条待补，按页面归位：
-  - `05 数据` 或 `08`：chart-frame / qr-code-panel / file-drop-zone / code-block / ip-list-editor
+- 34 条契约已全部入库，组件与契约覆盖率对齐；后续只随契约新增补件。
 - 每个新组件都要配使用板；模板页里手搭的临时件（分页、状态徽标）等对应组件入库后替换为实例。
 - 变量目前只有 Light 单一模式；多品牌或多密度再开第二个 mode（Organization/Enterprise 档）。
 
