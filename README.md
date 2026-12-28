@@ -8,7 +8,7 @@ Kern UI 是一个独立的 UI 组件工程，采用 npm workspaces 分为「代�
 | `docs/` | **文档与样例** | 文档站（`docs/` workspace，包名 `kern-ui-docs`）：`docs/zh-CN`、`docs/en` 双语文档，`docs/examples` 可运行 demo，65 个样例页、e2e 基线、截图脚本 |
 | `docs/todo/kern-ui-组件库与组件指南/` | 设计文档 | 方案、契约与验证记录（历史文档中的 `src/kern` / `src/guide` 为拆分前路径） |
 
-组件库供 `AIProxyV3/web2` 等控制台迁移使用。
+组件库供 `AIProxyV3/web2` 等控制台迁移使用。Figma 侧的库文件与对账规则见 `docs/figma-library.md`。
 
 ## Tokens 单一真相
 
