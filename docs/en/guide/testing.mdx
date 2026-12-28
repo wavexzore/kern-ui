@@ -28,6 +28,15 @@ test('escape closes and returns focus', async () => {
 
 At least one normal, one edge, and one keyboard/ARIA test.
 
+## Boundary-state accessibility
+
+Besides default states, `a11y.spec.ts` forces every contract state named `disabled`, `loading`, `invalid`, or `readonly` onto demo controls and scans again — that is where accessibility breaks in practice: disabled contrast, `aria-busy` while loading, error wiring.
+
+- It also checks that every `aria-describedby` resolves to a real node (axe skips dangling IDREFs).
+- States pinned to plain text with no control in the demo are skipped and covered by unit tests instead.
+- An `image-alt` canary keeps the scanner from silently passing everything.
+- Demos load lazily: wait for the target selector, then one beat for the whole block.
+
 ## Coverage gate
 
 `coverage.test.ts` checks every registry entry:

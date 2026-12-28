@@ -28,6 +28,15 @@ test('escape closes and returns focus', async () => {
 
 至少一个正常、一个边界、一个键盘/ARIA 测试。
 
+## 边界态无障碍
+
+`a11y.spec.ts` 除了扫默认态，还会按契约里的 `disabled`、`loading`、`invalid`、`readonly` 逐态施加到示例控件上再扫一遍——无障碍事故基本都出在这些态，例如禁用色对比、加载时的 `aria-busy`、错误行的接线。
+
+- 施加后自己校验 `aria-describedby` 是否指向存在的节点（axe 不查 IDREF 悬空）。
+- 契约把态挂在纯文本上、示例里没有控件的态会跳过，由单测补。
+- 页首有 `image-alt` 金丝雀，扫描器整体失效时不会一片绿。
+- 示例是懒加载的：先等目标选择器出现，再等一拍让整块渲染完。
+
 ## 覆盖门禁
 
 `coverage.test.ts` 检查每个 registry 项：

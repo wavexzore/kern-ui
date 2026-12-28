@@ -1,28 +1,114 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { contracts } from '../../packages/kern-ui/src/contracts'
 import { registry } from '../../packages/kern-ui/src/registry'
 import { pageRoutes } from '../src/routes/pages'
 
 const guides = ['design-principles','tokens','typography-density','quick-start','forms','data-table','overlays-toast','accessibility','i18n','testing','contributing']
 
-async function scan(page: import('@playwright/test').Page, path: string) {
+// 边界态：只看默认态会漏掉禁用/加载/错误这些真出事故的地方
+const BOUNDARY = /^(disabled|loading|busy|invalid|error|readonly|read-only|danger)$/
+
+type Report = { id: string; nodes: number; html: string }
+
+async function violations(page: Page): Promise<Report[]> {
+  const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()
+  return result.violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .map((v) => ({ id: v.id, nodes: v.nodes.length, html: v.nodes[0]?.html ?? '' }))
+}
+
+async function scan(page: Page, path: string) {
   await page.goto(path)
   await page.waitForTimeout(120)
   const first = page.locator('.kern-demo__stage button:not([disabled])').first()
   if (await first.count()) { await first.click({ force: true, timeout: 2000 }).catch(() => undefined); await page.waitForTimeout(200) }
-  const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()
-  const bad = result.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
-  expect(bad.map((v) => `${v.id}: ${v.nodes.length} ${v.nodes[0]?.html ?? ''}`)).toEqual([])
+  expect(await violations(page)).toEqual([])
 }
+
+// 控件级目标：契约的选择器有时挂在内部说明文字上，直接按控件更贴近真实边界
+const CONTROLS = 'button, input, select, textarea, [role=button], [role=textbox], [role=switch], [role=checkbox], [role=radio], [role=combobox]'
+const TEXTISH = 'input, textarea, [role=textbox], [role=combobox], [role=searchbox]'
+
+async function sweep(page: Page, slug: string) {
+  const found: string[] = []
+  let forced = 0
+  for (const state of (contracts[slug]?.states ?? []).filter((s) => BOUNDARY.test(s.id))) {
+    if (state.id === 'danger') continue
+    await page.goto(`/guide/components/${slug}`)
+    // 示例是懒加载的，等控件真的出现再按，别在空 stage 上扫
+    const waitFor = state.id === 'invalid' || state.id === 'error' || state.id === 'readonly' ? TEXTISH : CONTROLS
+    const ready = await page.waitForSelector(`.kern-demo__stage ${waitFor}`, { timeout: 4000 }).catch(() => null)
+    if (!ready) continue
+    // 首个控件出现 ≠ 示例渲染完（懒加载分块），等一拍再按，否则只按到半个 DOM
+    await page.waitForTimeout(400)
+    const applied = await page.evaluate(
+      ({ controls, textish, id }) => {
+        const targets = [...document.querySelectorAll(`.kern-demo__stage ${controls}`)].slice(0, 8)
+          .filter((el) => !el.hasAttribute('aria-disabled') && !(el as HTMLButtonElement).disabled)
+        if (!targets.length) return { n: 0, dangling: [] }
+        const form = (el: Element) => el as HTMLButtonElement & HTMLInputElement
+        for (const el of targets) {
+          if (id === 'disabled') {
+            if ('disabled' in el) form(el).disabled = true
+            else el.setAttribute('aria-disabled', 'true')
+          } else if (id === 'loading' || id === 'busy') {
+            el.setAttribute('aria-busy', 'true')
+          } else if (id === 'invalid' || id === 'error') {
+            if (!el.matches(textish)) continue
+            el.setAttribute('aria-invalid', 'true')
+            // 示例里通常没有错误行：就地造一个再接线，验证 aria-describedby 可解析且错误色过对比度
+            const stage = el.closest('.kern-demo__stage')
+            let error = stage?.querySelector('.kern-form-field__error, [data-state=error], .kern-inline-alert')
+            if (stage && !error) {
+              error = document.createElement('p')
+              error.className = 'kern-form-field__error'
+              error.textContent = '示例错误'
+              el.after(error)
+            }
+            if (error) {
+              if (!error.id) error.id = `forced-error-${Math.random().toString(36).slice(2, 8)}`
+              el.setAttribute('aria-describedby', error.id)
+            }
+          } else if (id === 'readonly' || id === 'read-only') {
+            if ('readOnly' in el && el.matches('input, textarea')) form(el).readOnly = true
+            else if (el.matches(textish)) el.setAttribute('aria-readonly', 'true')
+          }
+        }
+        const dangling = [...document.querySelectorAll('.kern-demo__stage [aria-describedby]')].flatMap((node) =>
+          node.getAttribute('aria-describedby')!.split(/\s+/)
+            .filter((id) => !document.getElementById(id))
+            .map((id) => `${node.tagName.toLowerCase()}[aria-describedby=${id}]`))
+        return { n: targets.length, dangling }
+      },
+      { controls: CONTROLS, textish: TEXTISH, id: state.id },
+    )
+    if (!applied.n) continue
+    forced += 1
+    // axe 不查 IDREF 悬空，自己查一遍
+    found.push(...applied.dangling.map((d) => `${state.id} → 悬空 describedby: ${d}`))
+    found.push(...(await violations(page)).map((v) => `${state.id} → ${v.id}: ${v.nodes} ${v.html}`))
+  }
+  return { found, forced }
+}
+
+// 金丝雀：扫描器本身失效时别一片绿
+test('axe 能抓到已知问题', async ({ page }) => {
+  await page.goto('/guide/components')
+  await page.evaluate(() => {
+    const img = document.createElement('img')
+    img.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='
+    document.querySelector('.kern-content')?.append(img)
+  })
+  expect((await violations(page)).map((v) => v.id)).toContain('image-alt')
+})
 
 test('mobile docs drawer axe', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/guide/components')
   await page.locator('.kern-docs__menu').click()
   await page.waitForTimeout(200)
-  const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()
-  const bad = result.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
-  expect(bad.map((v) => `${v.id}: ${v.nodes.length} ${v.nodes[0]?.html ?? ''}`)).toEqual([])
+  expect(await violations(page)).toEqual([])
 })
 
 test('overview and guides axe', async ({ page }) => {
@@ -36,4 +122,15 @@ for (const e of registry) {
 
 for (const [path] of pageRoutes) {
   test(`axe page ${path}`, async ({ page }) => { await scan(page, path) })
+}
+
+for (const e of registry) {
+  const states = (contracts[e.slug]?.states ?? []).filter((s) => BOUNDARY.test(s.id))
+  if (!states.length) continue
+  test(`axe 边界态 ${e.slug}`, async ({ page }) => {
+    const { found, forced } = await sweep(page, e.slug)
+    expect(found).toEqual([])
+    // 一个态都没按上去时别假装通过
+    expect(forced).toBeGreaterThan(0)
+  })
 }
