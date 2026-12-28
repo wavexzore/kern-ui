@@ -1,6 +1,45 @@
-# kern-ui
+# @wavexzore/kern-ui
 
-Kern UI 组件库（代码包）。不依赖 `docs/`，可被 `AIProxyV3/web2` 等控制台直接复用。
+Kern UI 组件库（代码包）。控制台产品生态共用，不依赖 `docs/`。
+
+## 安装
+
+包发在 GitHub Packages，需先指向该仓库并带上 `read:packages` 的令牌：
+
+```ini
+# .npmrc
+@wavexzore:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NPM_TOKEN}
+```
+
+```bash
+npm i @wavexzore/kern-ui
+```
+
+## 使用
+
+```tsx
+import { KernProvider } from '@wavexzore/kern-ui/provider'
+import { Trigger } from '@wavexzore/kern-ui'
+import '@wavexzore/kern-ui/kern.css'
+import '@wavexzore/kern-ui/styles/tokens.css'
+
+export function App() {
+  return (
+    <KernProvider>
+      <Trigger variant="primary" size="md">保存</Trigger>
+    </KernProvider>
+  )
+}
+```
+
+组件受控、无内建取数；样式值全部来自 CSS 变量，覆盖变量即可换肤，不改组件。
+
+## 组件与契约
+
+34 个组件，每个都有 `src/api/` 里的状态、允许 token 与禁止项契约。Figma 库与代码一一对账，变体名等于契约 state id。
+
+## 开发
 
 | 路径 | 说明 |
 |---|---|
@@ -18,4 +57,4 @@ npm run test -w packages/kern-ui
 npm run typecheck -w packages/kern-ui
 ```
 
-样例与文档见 `../docs/`。
+样例与文档见仓库 `docs/`。
