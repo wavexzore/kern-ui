@@ -1,4 +1,5 @@
 import { Check, ChevronDown, X } from 'lucide-react'
+import { useEffect } from 'react'
 import { useControllable } from '../lib/use-controllable'
 import { useKern } from '../provider'
 import { EmptyState } from './empty-state'
@@ -26,9 +27,17 @@ export function ComboBox({ value, defaultValue = '', onValueChange, options, pla
   const ItemIndicator = ov.adapter.ItemIndicator!
   const ItemText = ov.adapter.ItemText!
   const host = ensureOverlayRoot()
+  // Radix Select 只写 aria-hidden；补 inert 让背景既不可点也对 axe 明确
+  useEffect(() => {
+    const root = document.getElementById('root')
+    if (!root) return
+    if (ov.open) root.setAttribute('inert', '')
+    else root.removeAttribute('inert')
+    return () => root.removeAttribute('inert')
+  }, [ov.open])
   return (
     <div className="kern-combo-box">
-      <Root open={ov.open} onOpenChange={(next: boolean) => (next ? ov.show('trigger') : ov.hide('program'))} value={v === '' ? EMPTY : v} onValueChange={(n: string) => setV(n === EMPTY ? '' : n)} disabled={disabled} name={name}>
+      <Root open={ov.open} onOpenChange={(next: boolean) => (next ? ov.show('trigger') : ov.hide('program'))} value={v === '' ? EMPTY : v} onValueChange={(n: string) => setV(n === EMPTY ? '' : n)} disabled={disabled} name={name} modal={false}>
         <Trigger asChild>
           <button
             {...aria}

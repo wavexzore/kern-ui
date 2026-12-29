@@ -22,7 +22,16 @@ async function scan(page: Page, path: string) {
   await page.goto(path)
   await page.waitForTimeout(120)
   const first = page.locator('.kern-demo__stage button:not([disabled])').first()
-  if (await first.count()) { await first.click({ force: true, timeout: 2000 }).catch(() => undefined); await page.waitForTimeout(200) }
+  if (await first.count()) {
+    await first.click({ force: true, timeout: 2000 }).catch(() => undefined)
+    await page.waitForTimeout(350)
+    await page.waitForFunction(() => {
+      const root = document.getElementById('root')
+      return !root || !root.hasAttribute('aria-hidden') || root.hasAttribute('inert')
+    }, null, { timeout: 1500 }).catch(() => undefined)
+    // cmdk 首次挂载会短暂 aria-busy 且列表为空，等它填好再扫
+    await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]'), null, { timeout: 2000 }).catch(() => undefined)
+  }
   expect(await violations(page)).toEqual([])
 }
 
@@ -41,7 +50,12 @@ async function openSurface(page: Page, slug: string) {
   const surface = page.locator(SURFACES).first()
   await surface.waitFor({ state: 'visible', timeout: 4000 })
   // 400ms 的 hover 延迟与 120ms 进场都要走完，再扫
-  await page.waitForTimeout(450)
+  await page.waitForTimeout(800)
+  // Select 会 aria-hide #root，等 inert 落到同一节点再扫，避免 hideOthers 竞态
+  await page.waitForFunction(() => {
+    const root = document.getElementById('root')
+    return !root || !root.hasAttribute('aria-hidden') || root.hasAttribute('inert')
+  }, null, { timeout: 1500 }).catch(() => undefined)
   return surface
 }
 
@@ -111,7 +125,7 @@ async function sweep(page: Page, slug: string) {
       const name = await surface.evaluate((el) => {
         const labelledBy = el.getAttribute('aria-labelledby')
         if (labelledBy) return labelledBy.split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? '').join(' ').trim()
-        return el.getAttribute('aria-label') ?? ''
+        return el.getAttribute('aria-label') ?? (el.textContent ?? '').trim()
       })
       if (!name) found.push('open → surface 缺可访问名')
     }

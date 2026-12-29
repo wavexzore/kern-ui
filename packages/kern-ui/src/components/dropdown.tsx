@@ -19,6 +19,7 @@ export type DropdownProps = {
   trigger: ReactElement
   items: DropdownItem[]
   onSelect?: (item: DropdownItem) => void
+  label?: string
   align?: Align
   sideOffset?: number
   collisionPadding?: number
@@ -28,11 +29,11 @@ export type DropdownProps = {
   onOpenChange?: (open: boolean) => void
 }
 export function Dropdown({
-  trigger, items, onSelect, align = 'start', sideOffset = 4, collisionPadding = 8,
+  trigger, items, onSelect, label = '更多操作', align = 'start', sideOffset = 4, collisionPadding = 8,
   disabled, open, defaultOpen, onOpenChange,
 }: DropdownProps) {
   const ov = useOverlay({
-    tier: 'menu', role: 'menu', align, offset: sideOffset, collisionPadding,
+    tier: 'menu', role: 'menu', label, align, offset: sideOffset, collisionPadding,
     modal: false, disabled, open, defaultOpen, onOpenChange,
   })
   const { Root, Trigger, Surface } = ov.adapter

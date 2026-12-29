@@ -34,15 +34,13 @@ export function Cascader({ options, label, placeholder, onChange, disabled }: Ca
         <Surface ref={ov.surfaceRef} dto={ov.dto} z={ov.z} a11y={ov.a11y} dismissible={ov.dismissible} onEscape={ov.onEscape} onOutside={ov.onOutside} className="kern-popover kern-popover--scroll kern-cascader" style={{ zIndex: ov.z }}>
           <div className="kern-cascader__columns">
             {columns.map((col, depth) => (
-              <ul key={depth} className="kern-cascader__column" role="listbox" aria-label={`${label} ${depth + 1}`}>
+              <div key={depth} className="kern-cascader__column" role="listbox" aria-label={`${label} ${depth + 1}`}>
                 {col.map((option) => (
-                  <li key={option.value}>
-                    <button type="button" role="option" aria-selected={shown[depth] === option.value} className="kern-cascader__option" onClick={() => pick(depth, option)}>
-                      {option.label}<span aria-hidden="true">{option.children?.length ? '›' : ''}</span>
-                    </button>
-                  </li>
+                  <button key={option.value} type="button" role="option" aria-selected={shown[depth] === option.value} className="kern-cascader__option" onClick={() => pick(depth, option)}>
+                    {option.label}<span aria-hidden="true">{option.children?.length ? '›' : ''}</span>
+                  </button>
                 ))}
-              </ul>
+              </div>
             ))}
           </div>
         </Surface>
