@@ -644,3 +644,331 @@ type IpListEditorProps = {
 | 校验 | IPv4 与 CIDR；重复；上限 20/100；错误定位到行 |
 | 键盘 | 删除行后聚焦相邻行；Tab 顺序=行序 |
 | 禁止 | 静默丢弃非法行；一次只允许单条粘贴 |
+
+---
+
+## 22. Tooltip
+
+```ts
+type TooltipProps = {
+  trigger: ReactElement; content: ReactNode; side?: 'top' | 'bottom' | 'start' | 'end'
+  delay?: number; disabled?: boolean; open?: boolean; defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+}
+```
+
+| 项 | 契约 |
+|---|---|
+| 层 | `hint`；`role=tooltip`，触发器 `aria-describedby` 指向面板 |
+| 时机 | 悬停/聚焦 400ms 出现；Esc、移出、滚动、菜单或 Popover 打开即关 |
+| 焦点 | 不进入面板；关闭后焦点不动 |
+| 禁用 | 禁用触发器外包 wrapper，hover 仍出现 |
+| 禁止 | 承载按钮/链接；移动端首屏关键信息只放 Tooltip |
+
+---
+
+## 23. Popover
+
+```ts
+type PopoverProps = {
+  trigger: ReactElement; label: string; children: ReactNode
+  side?: 'top' | 'bottom' | 'start' | 'end'; align?: 'start' | 'center' | 'end'
+  sideOffset?: number; collisionPadding?: number; width?: 'auto' | 'anchor'
+  modal?: boolean; disabled?: boolean; open?: boolean; defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+}
+```
+
+| 项 | 契约 |
+|---|---|
+| 层 | `popover`；`role=dialog`，`label` 必填（缺失抛 `MissingLabel`） |
+| 关闭 | Esc 只关最内一层并回焦；外部指针 reason=`pointer`；受控无回调时不关 |
+| 焦点 | 默认不困焦点；`modal` 时 FocusScope 困住 |
+| 宽度 | `anchor` 走 `--radix-popover-trigger-width`；限高只加在 `--scroll` 变体 |
+| 禁止 | 无 label；嵌套超过 2 层；面板内再放整页级表单 |
+
+---
+
+## 24. Dropdown
+
+```ts
+type DropdownItem = {
+  id: string; label: string; icon?: ReactNode; danger?: boolean
+  disabled?: boolean; disabledReason?: string; visible?: boolean; keepOpen?: boolean
+}
+type DropdownProps = {
+  trigger: ReactElement; items: DropdownItem[]; onSelect?: (item: DropdownItem) => void
+  align?: 'start' | 'center' | 'end'; sideOffset?: number; collisionPadding?: number
+  disabled?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void
+}
+```
+
+| 项 | 契约 |
+|---|---|
+| 层 | `menu`；`role=menu`，`modal=false` 默认（表格内不锁滚动） |
+| 键盘 | ↓/点击打开；↑↓ Home End 跳过 disabled；Enter 一次并回焦；Esc 不触发选择 |
+| 项 | `textValue` 供 typeahead；`aria-label` 保可访问名；`disabledReason` 进 `aria-describedby` |
+| 危险项 | 首个危险项前自动分隔线；`danger` 只影响色，不改语义 |
+| 禁止 | 菜单内再嵌套菜单；无 `textValue` 的纯图标项 |
+
+---
+
+## 25. Popconfirm
+
+```ts
+type PopconfirmProps = {
+  trigger: ReactElement; title: string; description?: string
+  confirmText?: string; cancelText?: string; tone?: 'default' | 'danger'
+  onConfirm?: () => void | Promise<void>; busy?: boolean; disabled?: boolean
+  side?: 'top' | 'bottom' | 'start' | 'end'; align?: 'start' | 'center' | 'end'
+  open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void
+}
+```
+
+| 项 | 契约 |
+|---|---|
+| 层 | `popover` + `role=alertdialog`，`aria-modal=false`，`aria-labelledby` 指向标题 |
+| 焦点 | 打开聚焦取消；Tab/Shift+Tab 在操作区循环 |
+| 结算 | 只调一次；成功走 `confirm` 路径关面板；失败保留并 `role=alert` |
+| busy | 确认键 loading，外部不关，Esc 仍取消 |
+| 禁止 | 超过两个操作；确认后不关面板；与 `confirm()` 各写一份结算逻辑 |
+
+---
+
+## 26. Progress
+
+```ts
+type ProgressProps = { value/max/label/tone/showValue }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | role=progressbar + aria-valuenow；danger/warning 只改条色 |
+
+---
+
+## 27. Loading
+
+```ts
+type LoadingProps = { label/size/inline }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | role=status；inline 只留读屏文案；无文案 spinner 不算完成 |
+
+---
+
+## 28. Divider
+
+```ts
+type DividerProps = { orientation/children/tone }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | role=separator；vertical 用 inline-block 1px；strong 用深线 |
+
+---
+
+## 29. Badge
+
+```ts
+type BadgeProps = { count/max/dot/tone/label }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | 纯展示不聚焦；超过 max 显示 max+；dot 只留 8px 点 |
+
+---
+
+## 30. Avatar
+
+```ts
+type AvatarProps = { name/src/size/tone }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | role=img + aria-label=name；缺图回落前两字 |
+
+---
+
+## 31. Timeline
+
+```ts
+type TimelineProps = { items/label }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | ol + aria-label；danger 红点；时间用 time 等宽 |
+
+---
+
+## 32. InputNumber
+
+```ts
+type InputNumberProps = { value/min/max/step/label }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | role=spinbutton；越界夹紧；端点禁用 |
+
+---
+
+## 33. Slider
+
+```ts
+type SliderProps = { value/min/max/step/label }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | 原生 range；键盘 ←→/Home/End；showValue 用 output |
+
+---
+
+## 34. Breadcrumb
+
+```ts
+type BreadcrumbProps = { items/label/separator }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | nav + ol；末项 aria-current=page；分隔 aria-hidden |
+
+---
+
+## 35. Steps
+
+```ts
+type StepsProps = { items/current/label/tone }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | ol；当前 aria-current=step；done 实心打勾；danger 只改当前 |
+
+---
+
+## 36. Menu
+
+```ts
+type MenuProps = { groups/selected/onSelect/label }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | nav + 分组标题；当前 aria-current=page；最多两级 |
+
+---
+
+## 37. Collapse
+
+```ts
+type CollapseProps = { items/defaultOpen/multiple/label }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | 触发器 aria-expanded/aria-controls；面板 role=region |
+
+---
+
+## 38. Watermark
+
+```ts
+type WatermarkProps = { text/children/opacity/gap }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | 平铺层 aria-hidden；内容层独立 stacking；不吃事件 |
+
+---
+
+## 39. Carousel
+
+```ts
+type CarouselProps = { slides/label/loop }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | aria-roledescription=carousel；非 loop 到头禁用；圆点带 label |
+
+---
+
+## 40. Drawer
+
+```ts
+type DrawerProps = { open/onOpenChange/title/side/size/busy/children/footer }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | role=dialog；层深 z；busy 遮罩不关 Esc 仍关 |
+
+---
+
+## 41. Tree
+
+```ts
+type TreeProps = { nodes/label/expanded/onExpandChange/selected/onSelect }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | role=tree/treeitem；父节点 aria-expanded；禁用不选 |
+
+---
+
+## 42. TreeSelect
+
+```ts
+type TreeSelectProps = { nodes/label/value/onValueChange }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | popover + tree；选择后关闭回焦；invalid 走 aria-invalid |
+
+---
+
+## 43. Cascader
+
+```ts
+type CascaderProps = { options/label/onChange }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | 多列推进；aria-selected 标已走路径；只有叶子提交 |
+
+---
+
+## 44. TimePicker
+
+```ts
+type TimePickerProps = { value/onChange/label/minuteStep }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | listbox；等宽时间；选中即关 |
+
+---
+
+## 45. DateTimePicker
+
+```ts
+type DateTimePickerProps = { value/onChange/label }
+```
+
+| 项 | 契约 |
+|---|---|
+| 关键 | 日历 + 时间行；缺日期不提交；各自焦点环 |

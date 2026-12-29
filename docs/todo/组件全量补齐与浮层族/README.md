@@ -6,10 +6,10 @@
 ```yaml
 LLM-STATE:
   feature: 组件全量补齐与浮层族
-  status: partial            # 方案已定稿；Q-000..Q-004 已全部批准；实现未开始
-  phase: 待实施
+  status: implemented        # T-001..T-020 全部落地，门禁与 e2e 全绿
+  phase: 验收/收尾
   current_task: null
-  next_action: 从 T-001 开始（T-001b、T-001c 紧随）；Q-001 按 A1+A2 执行
+  next_action: 提交并盯 CI；后续只剩人工视觉复核
   baseline_commit: cf5f01e
   index_commit: cf5f01e      # GitNexus 索引与代码同提交
   updated_at: 2026-12-29T09:30Z
