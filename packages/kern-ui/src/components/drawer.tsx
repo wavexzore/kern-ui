@@ -17,7 +17,6 @@ export function Drawer({ open, onOpenChange, title, description, side = 'end', s
     if (!open) return
     const layer = layerPort.push('modal')
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setZ(layer.z)
     return () => layer.dispose()
   }, [open])

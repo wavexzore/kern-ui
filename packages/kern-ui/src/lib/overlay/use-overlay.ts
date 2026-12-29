@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useControllable } from '../use-controllable'
 import type { OverlayDTO, Align, CloseReason, OpenReason, OutsideReason, OverlayTier, Side, SurfaceA11y, VirtualAnchor } from './ports'
 import { layerPort } from './layer'
@@ -114,10 +114,11 @@ export function useOverlay(options: UseOverlayOptions) {
   const onEscape = useCallback(() => hide('escape'), [hide])
   const onOutside = useCallback((reason: OutsideReason) => hide(reason), [hide])
 
-  return useMemo(() => ({
+  return {
+
     adapter, open, z, dto, a11y, triggerProps, triggerRef: setTriggerNode, surfaceRef, dismissible, suspended,
     show, hide, toggle, setAnchor, suspend, resume,
     dispose, onEscape, onOutside,
     onPlaced: () => undefined,
-  }), [adapter, open, z, dto, a11y, triggerProps, setTriggerNode, surfaceRef, dismissible, suspended, show, hide, toggle, setAnchor, suspend, resume, dispose, onEscape, onOutside])
+    }
 }
