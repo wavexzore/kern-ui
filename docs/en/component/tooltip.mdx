@@ -1,0 +1,41 @@
+# Tooltip
+
+Lightweight explanation that holds no interaction and no information the user must read.
+
+## When to use
+
+- Name an icon button, reveal truncated text, hint a format on a form control
+- The content is one or two sentences and needs no panel
+
+Skip it when the content contains links or buttons (use Popover) or when the information is essential on mobile (print it on the page).
+
+## Basic usage
+
+Appears after a 400ms hover or focus, closes on pointer-out, and never moves focus off the trigger.
+
+<Demo id="basic" />
+
+## Variants
+
+Supports `top` / `bottom` / `start` / `end` as a preferred side, flipping and shifting on collision.
+
+<Demo id="variant" />
+
+## API
+
+<ApiTable slug="tooltip" />
+
+## Accessibility
+
+- role: `tooltip`
+- keyboard: Esc
+- labels: content
+- The trigger references the surface through `aria-describedby`; disabled triggers get an outer wrapper so hover still explains them
+
+## Tokens
+
+Use only `packages/kern-ui/src/styles/tokens.css`; no hex, no inline colors. The inverse fill is `--ink-strong`, the text `--on-accent`.
+
+## Changelog
+
+- 1.3.0: first release on the overlay hint tier.

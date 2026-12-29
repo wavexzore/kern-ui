@@ -28,13 +28,13 @@ export const contracts: Record<string, Contract> = {
   'form-field': {
     spec: `${SPEC}#2-formfield`,
     states: [
-      { id: 'default', selectors: ['.kern-form-field', '.kern-form-field__label'], tokens: ['--font-meta', '--ink-2'], note: { zh: 'label 12.5/600 次文色', en: 'Label at 12.5/600 in secondary ink' } },
+      { id: 'default', selectors: ['.kern-form-field', '.kern-form-field__label'], tokens: ['--font-meta', '--font-xs', '--font-body', '--ink-2'], note: { zh: 'label 12.5/600 次文色', en: 'Label at 12.5/600 in secondary ink' } },
       { id: 'invalid', selectors: ['.kern-form-field__error', '.kern-form-field__req'], tokens: ['--danger', '--signal'], note: { zh: '必填星号用 signal，错误行用 danger', en: 'Required asterisk uses signal; error line uses danger' } },
       { id: 'readonly', selectors: ['.kern-form-field__hint'], tokens: ['--ink-3'], note: { zh: 'hint 弱文字，有 error 时让位', en: 'Hint is tertiary and yields to error' } },
       { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: '焦点环由子控件承担，组件只负责注入 id 与 aria-*', en: 'The child control owns the ring; this wrapper only injects id and aria-*' } },
       { id: 'disabled', selectors: [], tokens: [], note: { zh: '禁用态由子控件表达，组件不自行变灰', en: 'Disabled shows on the child; the wrapper does not gray itself' } },
     ],
-    tokens: ['--font-meta', '--ink-2', '--ink-3', '--danger', '--signal', '--focus-ring'],
+    tokens: ['--font-meta', '--font-xs', '--font-body', '--ink-2', '--ink-3', '--danger', '--signal', '--focus-ring'],
     forbidden: [
       { zh: '只渲染 label 不关联控件', en: 'Rendering a label without wiring it to the control' },
       { zh: '同时传 required 与 optional', en: 'Passing required and optional together' }],
@@ -339,6 +339,282 @@ export const contracts: Record<string, Contract> = {
       { zh: '无 title', en: 'A modal without a title' }],
   },
 
+  tooltip: {
+    spec: `${SPEC}#22-tooltip`,
+    states: [
+      { id: 'default', selectors: ['.kern-tooltip'], tokens: ['--ink-strong', '--on-accent', '--font-meta', '--shadow-float'], note: { zh: '深色反白，5/8 内距，最大 280 宽', en: 'Inverse ink fill, 5/8 padding, 280 max width' } },
+      { id: 'open', selectors: ['.kern-tooltip[data-state=open]', '.kern-tooltip[data-state=closed]'], tokens: ['--duration', '--ease'], note: { zh: '120ms 淡入上移，Esc/移出关闭', en: '120ms fade-up, Esc or pointer-out closes' } },
+      { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: '焦点停留触发器，不进入面板', en: 'Focus stays on trigger, never enters the surface' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '禁用触发器外包 wrapper 仍可 hover', en: 'Disabled triggers get an outer wrapper so hover still works' } },
+    ],
+    tokens: ['--ink-strong', '--on-accent', '--font-meta', '--shadow-float', '--duration', '--ease', '--focus-ring'],
+    forbidden: [{ zh: '富文本交互', en: 'Interactive rich content' }, { zh: '无描述的图标按钮', en: 'Icon buttons without a label' }],
+  },
+
+  popover: {
+    spec: `${SPEC}#23-popover`,
+    states: [
+      { id: 'default', selectors: ['.kern-popover', '.kern-popover--trigger'], tokens: ['--card', '--line-strong', '--shadow-overlay'], note: { zh: '白底描边，anchor 档与触发器同宽', en: 'Card surface with strong border, anchor width matches the trigger' } },
+      { id: 'open', selectors: ['.kern-popover[data-state=open]', '.kern-popover[data-state=closed]'], tokens: ['--duration', '--ease'], note: { zh: '120ms 进出场，Esc 只关一层', en: '120ms enter/exit, Esc closes one layer only' } },
+      { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: 'modal 时焦点困在面板，关闭还焦', en: 'Modal traps focus and restores on close' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: 'label 必填，缺失抛 MissingLabel', en: 'label is required; a missing one throws MissingLabel' } },
+    ],
+    tokens: ['--card', '--line-strong', '--shadow-overlay', '--duration', '--ease', '--focus-ring'],
+    forbidden: [{ zh: '无 label', en: 'Missing label' }, { zh: '嵌套超过 2 层浮层', en: 'More than two nested surfaces' }],
+  },
+
+  dropdown: {
+    spec: `${SPEC}#24-dropdown`,
+    states: [
+      { id: 'default', selectors: ['.kern-menu', '.kern-menu__item', '.kern-menu__sep'], tokens: ['--card', '--line-strong', '--shadow-overlay', '--accent-soft', '--danger'], note: { zh: '150 最小宽，危险项红字，超过可用高内滚', en: '150 min width, danger in red, inner scroll past available height' } },
+      { id: 'open', selectors: ['.kern-menu[data-state=open]', '.kern-menu[data-state=closed]'], tokens: ['--duration', '--ease'], note: { zh: '打开聚焦首项，Esc 不触发选择', en: 'Focuses the first item, Esc never selects' } },
+      { id: 'focus-visible', selectors: ['.kern-menu__item[data-highlighted]'], tokens: ['--accent-soft'], note: { zh: '键盘高亮用浅底，不移动焦点外框', en: 'Keyboard highlight uses a soft fill, no external ring' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '禁用项跳过，disabledReason 进 describedby', en: 'Disabled items are skipped; disabledReason goes into describedby' } },
+      { id: 'busy', selectors: [], tokens: [], note: { zh: 'keepOpen 项选择后菜单不关', en: 'keepOpen keeps the menu mounted after select' } },
+    ],
+    tokens: ['--card', '--line', '--line-strong', '--shadow-overlay', '--accent-soft', '--danger', '--duration', '--ease', '--font-body', '--font-xs', '--ink', '--ink-2', '--ink-3', '--accent', '--well'],
+    forbidden: [{ zh: '菜单内再放菜单', en: 'Nested menus' }, { zh: '无 textValue 的 icon-only 项', en: 'Icon-only items without textValue' }],
+  },
+
+  popconfirm: {
+    spec: `${SPEC}#25-popconfirm`,
+    states: [
+      { id: 'default', selectors: ['.kern-popconfirm', '.kern-popconfirm__title', '.kern-popconfirm__desc', '.kern-popconfirm__actions'], tokens: ['--card', '--line-strong', '--shadow-overlay', '--font-md', '--font-meta', '--ink-3'], note: { zh: '300 宽，标题 + 说明 + 右对齐操作', en: '300 wide, title + description + end-aligned actions' } },
+      { id: 'invalid', selectors: ['.kern-popconfirm__error'], tokens: ['--danger'], note: { zh: '异步确认失败保留面板并 role=alert', en: 'Async failure keeps the panel and announces via role=alert' } },
+      { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: '聚焦取消键，Tab 循环不出面板', en: 'Cancel is focused; Tab cycles inside the panel' } },
+      { id: 'busy', selectors: [], tokens: [], note: { zh: 'busy 时确认键 loading，外部不关，Esc 仍取消', en: 'busy shows a loading confirm, outside clicks are ignored, Esc still cancels' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '打开聚焦取消，Tab 在操作区循环', en: 'Opening focuses cancel and Tab cycles inside the actions' } },
+    ],
+    tokens: ['--card', '--line-strong', '--shadow-overlay', '--font-md', '--font-meta', '--ink-3', '--danger', '--focus-ring'],
+    forbidden: [{ zh: '多于两个操作', en: 'More than two actions' }, { zh: '确认后不关面板', en: 'Leaving the panel open after confirm' }],
+  },
+
+  progress: {
+    spec: `${SPEC}#26-progress`,
+    states: [
+      { id: 'default', selectors: ['.kern-progress', '.kern-progress__head', '.kern-progress__track', '.kern-progress__bar', '.kern-progress__value'], tokens: ['--well', '--line', '--accent', '--font-meta', '--ink-2', '--ink-3'], note: { zh: '6px 细条，数值等宽', en: '6px track, tabular value' } },
+      { id: 'invalid', selectors: ['.kern-progress[data-tone=danger] .kern-progress__bar'], tokens: ['--danger'], note: { zh: 'danger 红条，warning 黄条', en: 'danger fills red, warning fills amber' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '只读，无交互态', en: 'Read-only, no interaction states' } },
+    ],
+    tokens: ['--well', '--line', '--accent', '--danger', '--warning', '--font-meta', '--ink-2', '--ink-3', '--duration', '--ease'],
+    forbidden: [{ zh: '无 aria-valuenow', en: 'Missing aria-valuenow' }],
+  },
+
+  loading: {
+    spec: `${SPEC}#27-loading`,
+    states: [
+      { id: 'default', selectors: ['.kern-loading'], tokens: ['--font-meta', '--font-xs', '--font-body', '--ink-2'], note: { zh: 'spinner + 文案，role=status', en: 'Spinner plus label under role=status' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: 'inline 时文案只给读屏', en: 'inline hides the visible label from sight only' } },
+    ],
+    tokens: ['--font-meta', '--font-xs', '--font-body', '--ink-2'],
+    forbidden: [{ zh: '无文案的 spinner', en: 'A spinner with no label' }],
+  },
+
+  divider: {
+    spec: `${SPEC}#28-divider`,
+    states: [
+      { id: 'default', selectors: ['.kern-divider', '.kern-divider--vertical'], tokens: ['--line', '--font-xs', '--ink-3'], note: { zh: '1px 线，可带居中标签', en: '1px rule, optional centered label' } },
+      { id: 'disabled', selectors: ['.kern-divider[data-tone=strong]'], tokens: ['--line-strong'], note: { zh: 'strong 用深线', en: 'strong uses the heavier line' } },
+    ],
+    tokens: ['--line', '--line-strong', '--font-xs', '--ink-3'],
+    forbidden: [{ zh: '当间距用', en: 'Using it as spacing' }],
+  },
+
+  badge: {
+    spec: `${SPEC}#29-badge`,
+    states: [
+      { id: 'default', selectors: ['.kern-badge', '.kern-badge__wrap', '.kern-badge__standalone'], tokens: ['--ink-strong', '--on-accent', '--font-xs', '--card'], note: { zh: '18 高胶囊，贴角 2px 白描边', en: '18-high pill with a 2px card ring when anchored' } },
+      { id: 'invalid', selectors: ['.kern-badge[data-tone=danger]'], tokens: ['--danger'], note: { zh: 'danger 红底；dot 只留 8px 点', en: 'danger fills red; dot collapses to 8px' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '纯展示，不接收焦点', en: 'Display only, never focusable' } },
+    ],
+    tokens: ['--ink-strong', '--on-accent', '--font-xs', '--card', '--danger', '--accent'],
+    forbidden: [{ zh: '超过 99 不封顶', en: 'Counts above 99 without a cap' }],
+  },
+
+  avatar: {
+    spec: `${SPEC}#30-avatar`,
+    states: [
+      { id: 'default', selectors: ['.kern-avatar', '.kern-avatar__img'], tokens: ['--well', '--line', '--ink-2', '--font-meta'], note: { zh: '圆形，缺图回落首字母', en: 'Circle, falls back to initials' } },
+      { id: 'disabled', selectors: ['.kern-avatar[data-tone=accent]'], tokens: ['--accent-soft', '--ink'], note: { zh: 'accent 底色强调自己', en: 'accent tint marks the current user' } },
+    ],
+    tokens: ['--well', '--line', '--ink-2', '--font-meta', '--font-xs', '--font-body', '--accent-soft', '--ink'],
+    forbidden: [{ zh: '无 name 的图片头像', en: 'Image avatars without a name' }],
+  },
+
+  timeline: {
+    spec: `${SPEC}#31-timeline`,
+    states: [
+      { id: 'default', selectors: ['.kern-timeline', '.kern-timeline__item', '.kern-timeline__dot', '.kern-timeline__title', '.kern-timeline__time', '.kern-timeline__desc'], tokens: ['--line', '--line-strong', '--card', '--font-md', '--font-xs', '--font-meta', '--ink-2', '--ink-3'], note: { zh: '竖线串点，时间等宽', en: 'Dots on a rail, tabular time' } },
+      { id: 'invalid', selectors: ['.kern-timeline__item[data-tone=danger] .kern-timeline__dot'], tokens: ['--danger'], note: { zh: 'danger 红点标失败', en: 'danger marks failure in red' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '只读列表', en: 'Read-only list' } },
+    ],
+    tokens: ['--line', '--line-strong', '--card', '--font-md', '--font-xs', '--font-meta', '--ink-2', '--ink-3', '--ink-strong', '--danger'],
+    forbidden: [{ zh: '倒序不标明', en: 'Reverse order without saying so' }],
+  },
+
+  'input-number': {
+    spec: `${SPEC}#32-input-number`,
+    states: [
+      { id: 'default', selectors: ['.kern-input-number', '.kern-input-number__step', '.kern-input-number__input'], tokens: ['--line-strong', '--card', '--well', '--ink', '--accent-soft', '--font-body', '--sans', '--size-control', '--size-control-sm'], note: { zh: '三段式，数值居中等宽', en: 'Three-part control with centered tabular value' } },
+      { id: 'focus-visible', selectors: ['.kern-input-number:focus-within'], tokens: ['--focus-ring'], note: { zh: '整组焦点环，子按钮也随组', en: 'The whole group rings on focus' } },
+      { id: 'invalid', selectors: ['.kern-input-number__input'], tokens: ['--line'], note: { zh: 'invalid 交给 input aria-invalid', en: 'invalid rides on the input aria-invalid' } },
+      { id: 'disabled', selectors: ['.kern-input-number[data-disabled]', '.kern-input-number__step:disabled'], tokens: [], note: { zh: '端点禁用并降透明度', en: 'Endpoints disable and dim' } },
+    ],
+    tokens: ['--line-strong', '--card', '--well', '--ink', '--accent-soft', '--font-body', '--sans', '--size-control', '--size-control-sm', '--focus-ring', '--line'],
+    forbidden: [{ zh: '越界不夹紧', en: 'Leaving values unclamped' }],
+  },
+
+  slider: {
+    spec: `${SPEC}#33-slider`,
+    states: [
+      { id: 'default', selectors: ['.kern-slider', '.kern-slider__input', '.kern-slider__value'], tokens: ['--well', '--line', '--accent', '--card', '--line-strong', '--font-meta', '--ink-2'], note: { zh: '4px 轨道，14 拇指带白描边', en: '4px track, 14 thumb with a card ring' } },
+      { id: 'focus-visible', selectors: ['.kern-slider__input:focus-visible'], tokens: ['--focus-ring'], note: { zh: '键盘聚焦整条外环', en: 'Keyboard focus rings the whole control' } },
+      { id: 'disabled', selectors: ['.kern-slider[data-disabled]'], tokens: [], note: { zh: '降透明度并禁拖', en: 'Dims and blocks dragging' } },
+    ],
+    tokens: ['--well', '--line', '--accent', '--card', '--line-strong', '--font-meta', '--ink-2', '--focus-ring'],
+    forbidden: [{ zh: '无 step 的连续值', en: 'Continuous values without a step' }],
+  },
+
+  breadcrumb: {
+    spec: `${SPEC}#34-breadcrumb`,
+    states: [
+      { id: 'default', selectors: ['.kern-breadcrumb__list', '.kern-breadcrumb__item', '.kern-breadcrumb__link', '.kern-breadcrumb__current', '.kern-breadcrumb__sep'], tokens: ['--font-meta', '--ink', '--ink-2', '--ink-3'], note: { zh: '末项 current 加粗，分隔只做视觉', en: 'Last item is current and bold; separators are visual only' } },
+      { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: '链接走浏览器默认外框', en: 'Links keep the browser ring' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '无 href 的项不可点', en: 'Items without href are not clickable' } },
+    ],
+    tokens: ['--font-meta', '--ink', '--ink-2', '--ink-3', '--focus-ring'],
+    forbidden: [{ zh: '超过 4 级不合并', en: 'More than four levels without collapsing' }],
+  },
+
+  steps: {
+    spec: `${SPEC}#35-steps`,
+    states: [
+      { id: 'default', selectors: ['.kern-steps', '.kern-steps__item', '.kern-steps__index', '.kern-steps__body', '.kern-steps__title', '.kern-steps__desc'], tokens: ['--ink', '--ink-3', '--line-strong', '--font-xs', '--font-md', '--font-meta'], note: { zh: '序号圆点 + 标题说明，当前步黑底', en: 'Numbered dot plus title and description; current is solid' } },
+      { id: 'invalid', selectors: ['.kern-steps[data-tone=danger] .kern-steps__item[data-state=current] .kern-steps__index'], tokens: ['--danger'], note: { zh: '失败流程当前步标红', en: 'Failure flows paint the current dot red' } },
+      { id: 'disabled', selectors: ['.kern-steps__item[data-state=done] .kern-steps__index'], tokens: ['--accent', '--on-accent', '--ink-strong'], note: { zh: '完成步实心打勾', en: 'Done steps fill and tick' } },
+    ],
+    tokens: ['--ink', '--ink-3', '--line-strong', '--font-xs', '--font-md', '--font-meta', '--danger', '--accent', '--on-accent', '--ink-strong'],
+    forbidden: [{ zh: '跳步不标注', en: 'Skipping a step without saying so' }],
+  },
+
+  menu: {
+    spec: `${SPEC}#36-menu`,
+    states: [
+      { id: 'default', selectors: ['.kern-menu-nav', '.kern-menu-nav__title', '.kern-menu-nav__list', '.kern-menu-nav__item', '.kern-menu-nav__label', '.kern-menu-nav__badge'], tokens: ['--font-body', '--font-xs', '--ink', '--ink-2', '--ink-3', '--well'], note: { zh: '分组标题 + 行，当前项左侧 2px 强调', en: 'Group titles plus rows; current gets a 2px rail' } },
+      { id: 'hover', selectors: ['.kern-menu-nav__item:hover'], tokens: ['--accent-soft'], note: { zh: 'hover 浅底', en: 'Hover uses a soft fill' } },
+      { id: 'focus-visible', selectors: ['.kern-menu-nav__item[aria-current=page]'], tokens: ['--accent'], note: { zh: '当前项 accent 轨道', en: 'Current row carries the accent rail' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '无 href 且无 onSelect 时是纯文本', en: 'No href and no onSelect renders plain text' } },
+    ],
+    tokens: ['--font-body', '--font-xs', '--ink', '--ink-2', '--ink-3', '--well', '--accent-soft', '--accent'],
+    forbidden: [{ zh: '两级以上嵌套', en: 'More than two nesting levels' }],
+  },
+
+  collapse: {
+    spec: `${SPEC}#37-collapse`,
+    states: [
+      { id: 'default', selectors: ['.kern-collapse', '.kern-collapse__item', '.kern-collapse__head', '.kern-collapse__trigger', '.kern-collapse__icon', '.kern-collapse__panel'], tokens: ['--line', '--ink', '--ink-2', '--ink-3', '--font-md', '--font-body', '--sans'], note: { zh: '1px 分隔线，标题行整行可点', en: '1px dividers, the whole title row clicks' } },
+      { id: 'hover', selectors: ['.kern-collapse__trigger:hover'], tokens: ['--accent-soft'], note: { zh: '标题行 hover 浅底', en: 'Hover tints the title row' } },
+      { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: '触发器带 aria-expanded', en: 'The trigger carries aria-expanded' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '禁用在触发器中表达', en: 'Disabled shows on the trigger' } },
+    ],
+    tokens: ['--line', '--ink', '--ink-2', '--ink-3', '--font-md', '--font-body', '--sans', '--accent-soft', '--focus-ring'],
+    forbidden: [{ zh: '收起后保留 DOM 占位', en: 'Keeping placeholder DOM after collapse' }],
+  },
+
+  watermark: {
+    spec: `${SPEC}#38-watermark`,
+    states: [
+      { id: 'default', selectors: ['.kern-watermark', '.kern-watermark__layer', '.kern-watermark__body'], tokens: [], note: { zh: 'SVG 平铺层 aria-hidden，内容层独立堆叠', en: 'A tiled SVG layer marked aria-hidden under the content' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '只读，不接收事件', en: 'Read-only, never receives events' } },
+    ],
+    tokens: [],
+    forbidden: [{ zh: '水印挡住内容点击', en: 'Blocking content clicks with the layer' }],
+  },
+
+  carousel: {
+    spec: `${SPEC}#39-carousel`,
+    states: [
+      { id: 'default', selectors: ['.kern-carousel', '.kern-carousel__viewport', '.kern-carousel__controls', '.kern-carousel__dots', '.kern-carousel__dot'], tokens: ['--line', '--card', '--line-strong', '--ink-strong'], note: { zh: '视口 + 上一下一 + 圆点', en: 'Viewport with prev/next and dots' } },
+      { id: 'focus-visible', selectors: ['.kern-carousel__dot[data-active]'], tokens: [], note: { zh: '当前圆点实心，按钮带 aria-label', en: 'The active dot fills; buttons carry labels' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '非 loop 到头禁用方向键', en: 'Without loop the end buttons disable' } },
+    ],
+    tokens: ['--line', '--card', '--line-strong', '--ink-strong'],
+    forbidden: [{ zh: '自动轮播无暂停', en: 'Auto-play without pause' }],
+  },
+
+  drawer: {
+    spec: `${SPEC}#40-drawer`,
+    states: [
+      { id: 'default', selectors: ['.kern-drawer', '.kern-drawer__head', '.kern-drawer__title', '.kern-drawer__desc', '.kern-drawer__body', '.kern-drawer__foot'], tokens: ['--card', '--shadow-overlay', '--line', '--font-panel', '--font-meta', '--ink-2'], note: { zh: '侧滑 420 宽，头/体/脚三段', en: '420 side sheet with head, body and foot' } },
+      { id: 'open', selectors: ['.kern-drawer-overlay', '.kern-drawer[data-size=lg]'], tokens: ['--scrim'], note: { zh: 'scrim 遮罩，lg 640 宽', en: 'Scrim backdrop; lg is 640 wide' } },
+      { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: '打开聚焦首控件，关闭还焦', en: 'Focus enters on open and restores on close' } },
+      { id: 'loading', selectors: [], tokens: [], note: { zh: 'busy 时遮罩不关，Esc 仍关', en: 'busy blocks outside close but keeps Esc' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '标题必填，缺失报错', en: 'title is required and warns when missing' } },
+    ],
+    tokens: ['--card', '--shadow-overlay', '--line', '--font-panel', '--font-meta', '--ink-2', '--scrim', '--focus-ring'],
+    forbidden: [{ zh: '自绘 backdrop', en: 'Hand-rolled backdrop' }],
+  },
+
+  tree: {
+    spec: `${SPEC}#41-tree`,
+    states: [
+      { id: 'default', selectors: ['.kern-tree', '.kern-tree__list', '.kern-tree__node', '.kern-tree__row', '.kern-tree__toggle', '.kern-tree__label'], tokens: ['--font-body', '--ink', '--ink-3'], note: { zh: '缩进 14，展开键 20 宽', en: '14 indent, 20 toggle width' } },
+      { id: 'hover', selectors: ['.kern-tree__label:hover'], tokens: ['--accent-soft'], note: { zh: '行 hover 浅底', en: 'Rows tint on hover' } },
+      { id: 'focus-visible', selectors: ['.kern-tree__node[aria-selected=true]>.kern-tree__row .kern-tree__label'], tokens: ['--accent-soft'], note: { zh: '选中用浅底加粗', en: 'Selection is a bold soft fill' } },
+      { id: 'disabled', selectors: ['.kern-tree__label:disabled'], tokens: [], note: { zh: '禁用节点弱化不可选', en: 'Disabled nodes dim and do not select' } },
+    ],
+    tokens: ['--font-body', '--ink', '--ink-3', '--accent-soft'],
+    forbidden: [{ zh: '无 aria-expanded 的父节点', en: 'Parent nodes without aria-expanded' }],
+  },
+
+  'tree-select': {
+    spec: `${SPEC}#42-tree-select`,
+    states: [
+      { id: 'default', selectors: [], tokens: ['--card', '--line-strong', '--shadow-overlay'], note: { zh: '触发器 + 树面板，anchor 同宽', en: 'Trigger plus tree panel at anchor width' } },
+      { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: '选择后关面板并回焦', en: 'Select closes the panel and restores focus' } },
+      { id: 'invalid', selectors: [], tokens: ['--danger'], note: { zh: 'invalid 走 aria-invalid', en: 'invalid rides on aria-invalid' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '禁用触发器不弹', en: 'Disabled triggers never open' } },
+    ],
+    tokens: ['--card', '--line-strong', '--shadow-overlay', '--focus-ring', '--danger'],
+    forbidden: [{ zh: '无 label', en: 'Missing label' }],
+  },
+
+  cascader: {
+    spec: `${SPEC}#43-cascader`,
+    states: [
+      { id: 'default', selectors: ['.kern-cascader__columns', '.kern-cascader__column', '.kern-cascader__option'], tokens: ['--line', '--ink'], note: { zh: '多列推进，末列选择才提交', en: 'Columns advance; only leaves commit' } },
+      { id: 'hover', selectors: ['.kern-cascader__option:hover'], tokens: ['--accent-soft'], note: { zh: '列内 hover 与已走路径同浅底', en: 'Hover and the taken path share the soft fill' } },
+      { id: 'focus-visible', selectors: ['.kern-cascader__option:hover', '.kern-cascader__option[aria-selected=true]'], tokens: [], note: { zh: 'aria-selected 标已走路径', en: 'aria-selected marks the taken path' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '禁用触发器不弹', en: 'Disabled triggers never open' } },
+    ],
+    tokens: ['--line', '--ink', '--accent-soft'],
+    forbidden: [{ zh: '一次点击提交中间层', en: 'Committing intermediate levels' }],
+  },
+
+  'time-picker': {
+    spec: `${SPEC}#44-time-picker`,
+    states: [
+      { id: 'default', selectors: ['.kern-time-picker__list', '.kern-time-picker__option'], tokens: ['--ink'], note: { zh: '等宽时间列表', en: 'Tabular time list' } },
+      { id: 'hover', selectors: ['.kern-time-picker__option:hover'], tokens: ['--accent-soft'], note: { zh: 'hover 浅底', en: 'Hover uses a soft fill' } },
+      { id: 'active', selectors: ['.kern-time-picker__option[data-selected]'], tokens: [], note: { zh: '选中加粗，选择后关闭', en: 'Selected bolds and closes on pick' } },
+      { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: '选项默认带按钮焦点', en: 'Options keep the button focus ring' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '禁用触发器不弹', en: 'Disabled triggers never open' } },
+    ],
+    tokens: ['--ink', '--accent-soft', '--focus-ring'],
+    forbidden: [{ zh: '允许输入的半成品时间', en: 'Half-typed times' }],
+  },
+
+  'date-time-picker': {
+    spec: `${SPEC}#45-date-time-picker`,
+    states: [
+      { id: 'default', selectors: ['.kern-date-time-picker', '.kern-date-time-picker__time'], tokens: ['--font-meta', '--ink-2'], note: { zh: '上方日历，下方时间行', en: 'Calendar above, time row below' } },
+      { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: '日历与时间各自有焦点环', en: 'Calendar and time each keep a focus ring' } },
+      { id: 'disabled', selectors: [], tokens: [], note: { zh: '禁用触发器不弹', en: 'Disabled triggers never open' } },
+    ],
+    tokens: ['--font-meta', '--ink-2', '--focus-ring'],
+    forbidden: [{ zh: '只有时间没有日期就提交', en: 'Committing a time without a date' }],
+  },
+
   toast: {
     spec: `${SPEC}#12-toast`,
     states: [
@@ -347,7 +623,7 @@ export const contracts: Record<string, Contract> = {
       { id: 'focus-visible', selectors: [], tokens: ['--focus-ring'], note: { zh: 'hover/focus-within 暂停计时', en: 'hover/focus-within pauses the timer' } },
       { id: 'disabled', selectors: [], tokens: [], note: { zh: 'Provider 缺失时 warn 且不抛错', en: 'Missing provider warns instead of throwing' } },
     ],
-    tokens: ['--ink-strong', '--on-accent', '--shadow-overlay', '--font-md', '--signal', '--focus-ring'],
+    tokens: ['--ink-strong', '--on-accent', '--shadow-overlay', '--font-md', '--signal', '--focus-ring', '--z-toast'],
     forbidden: [
       { zh: '底部 toast', en: 'Bottom-positioned toasts' },
       { zh: '没有关闭键', en: 'No close key' },

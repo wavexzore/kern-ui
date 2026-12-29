@@ -43,6 +43,18 @@ for (const file of files) {
   if (hits) errors.push(`${file}: 裸色值 ${hits.length} 处 (${[...new Set(hits)].slice(0, 4).join(' ')})`)
 }
 
+// 4) 浮层选择器不得写裸 z-index；页内 chrome 走显式豁免
+const OVERLAY_SELECTORS = ['.kern-popover', '.kern-menu', '.kern-combo-box__content', '.kern-modal', '.kern-palette', '.kern-toast-region', '#kern-overlay-root']
+const CHROME_EXEMPT = ['.kern-watermark__layer', '.kern-watermark__body', '.kern-record-table thead th', '.kern-record-table__actions', '.kern-bulk-action-bar', '.kern-savebar', '.kern-topbar', '.kern-docs__header', '.kern-side[data-open=true]', '.kern-scrim[data-open=true]', '.kern-docs__side[data-open=true]', '.kern-docs__scrim[data-open=true]']
+const kernCss = readFileSync('packages/kern-ui/src/kern.css', 'utf8').split('\n')
+for (const [i, line] of kernCss.entries()) {
+  if (!/z-index:\s*\d/.test(line)) continue
+  const isOverlay = OVERLAY_SELECTORS.some((sel) => line.includes(sel + '{') || line.includes(sel + ',') || line.includes(sel + ' ') || line.startsWith(sel))
+  const isExempt = line.startsWith('@media') || CHROME_EXEMPT.some((sel) => line.startsWith(sel))
+  if (isOverlay && !isExempt) errors.push(`kern.css:${i + 1} 浮层选择器写了裸 z-index (${line.slice(0, 50)})`)
+  else if (!isOverlay && !isExempt) errors.push(`kern.css:${i + 1} 未豁免的裸 z-index (${line.slice(0, 50)})`)
+}
+
 if (errors.length) {
   console.error(`tokens:check FAIL\n- ${errors.join('\n- ')}`)
   process.exit(1)

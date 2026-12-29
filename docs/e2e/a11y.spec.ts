@@ -7,7 +7,7 @@ import { pageRoutes } from '../src/routes/pages'
 const guides = ['design-principles','tokens','typography-density','quick-start','forms','data-table','overlays-toast','accessibility','i18n','testing','contributing']
 
 // 边界态：只看默认态会漏掉禁用/加载/错误这些真出事故的地方
-const BOUNDARY = /^(disabled|loading|busy|invalid|error|readonly|read-only|danger)$/
+const BOUNDARY = /^(disabled|loading|busy|invalid|error|readonly|read-only|danger|open)$/
 
 type Report = { id: string; nodes: number; html: string }
 
@@ -29,6 +29,21 @@ async function scan(page: Page, path: string) {
 // 控件级目标：契约的选择器有时挂在内部说明文字上，直接按控件更贴近真实边界
 const CONTROLS = 'button, input, select, textarea, [role=button], [role=textbox], [role=switch], [role=checkbox], [role=radio], [role=combobox]'
 const TEXTISH = 'input, textarea, [role=textbox], [role=combobox], [role=searchbox]'
+
+const SURFACES = '[role=tooltip], [role=dialog], [role=alertdialog], [role=menu], [role=listbox]'
+
+async function openSurface(page: Page, slug: string) {
+  await page.goto(`/guide/components/${slug}`)
+  const trigger = page.locator('.kern-demo__stage button:not([disabled])').first()
+  if (!(await trigger.count())) return null
+  if (slug === 'tooltip') await trigger.hover()
+  else await trigger.click({ force: true })
+  const surface = page.locator(SURFACES).first()
+  await surface.waitFor({ state: 'visible', timeout: 4000 })
+  // 400ms 的 hover 延迟与 120ms 进场都要走完，再扫
+  await page.waitForTimeout(450)
+  return surface
+}
 
 async function sweep(page: Page, slug: string) {
   const found: string[] = []
@@ -88,6 +103,18 @@ async function sweep(page: Page, slug: string) {
     // axe 不查 IDREF 悬空，自己查一遍
     found.push(...applied.dangling.map((d) => `${state.id} → 悬空 describedby: ${d}`))
     found.push(...(await violations(page)).map((v) => `${state.id} → ${v.id}: ${v.nodes} ${v.html}`))
+  }
+  if ((contracts[slug]?.states ?? []).some((s) => s.id === 'open')) {
+    const surface = await openSurface(page, slug)
+    if (surface) {
+      found.push(...(await violations(page)).map((v) => `open → ${v.id}: ${v.nodes} ${v.html}`))
+      const name = await surface.evaluate((el) => {
+        const labelledBy = el.getAttribute('aria-labelledby')
+        if (labelledBy) return labelledBy.split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? '').join(' ').trim()
+        return el.getAttribute('aria-label') ?? ''
+      })
+      if (!name) found.push('open → surface 缺可访问名')
+    }
   }
   return { found, forced }
 }

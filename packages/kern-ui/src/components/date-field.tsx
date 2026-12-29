@@ -1,9 +1,10 @@
-import * as Popover from '@radix-ui/react-popover'
+import { useOverlay } from '../lib/overlay/use-overlay'
 import { CalendarDays } from 'lucide-react'
 import { useState } from 'react'
 import { DayPicker, type DateRange } from 'react-day-picker'
 import { enUS, zhCN } from 'react-day-picker/locale'
 import { useKern } from '../provider'
+import { ensureOverlayRoot } from '../lib/overlay/overlay-root'
 
 type RangeValue = { from: string; to: string }
 export type DateFieldProps = {
@@ -55,6 +56,10 @@ export function DateField({ mode = 'single', value, onChange, min, max, presets 
       { label: labels.thisMonth, from: monthStart, to: today },
     ]
     : [{ label: labels.today, from: today, to: today }]
+  const ov = useOverlay({ tier: 'popover', role: 'dialog', label: labels.chooseDate, offset: 6 })
+  const { Root, Trigger, Surface } = ov.adapter
+  const Portal = ov.adapter.Portal!
+  const host = ensureOverlayRoot()
   const shownPresets = presets.length ? presets : builtIn
   const preset = (p: { from: string; to: string }) => {
     if (mode === 'range') { if (typeof value !== 'object') setInnerRange({ from: p.from, to: p.to }); onChange?.({ from: p.from, to: p.to }) }
@@ -72,12 +77,15 @@ export function DateField({ mode = 'single', value, onChange, min, max, presets 
         onChange={(e) => { setText(e.target.value); onChange?.(e.target.value) }}
         aria-label={aria['aria-label'] ?? labels.chooseDate}
       />
-      <Popover.Root>
-        <Popover.Trigger asChild>
+      <Root open={ov.open} onOpenChange={(next: boolean) => (next ? ov.show('trigger') : ov.hide('program'))}>
+        <Trigger asChild>
           <button type="button" className="kern-trigger" data-variant="default" data-size="sm" aria-label={labels.chooseDate}><CalendarDays size={14} /></button>
-        </Popover.Trigger>
-        <Popover.Portal>
-          <Popover.Content className="kern-popover" sideOffset={6}>
+        </Trigger>
+        <Portal container={host ?? undefined}>
+          <Surface
+            ref={ov.surfaceRef} dto={ov.dto} z={ov.z} a11y={ov.a11y} dismissible={ov.dismissible}
+            onEscape={ov.onEscape} onOutside={ov.onOutside} className="kern-popover" style={{ zIndex: ov.z }}
+          >
             {shownPresets.length ? <div className="kern-date-field__presets">{shownPresets.map((p) => <button key={p.label} type="button" className="kern-trigger" data-variant="text" data-size="sm" onClick={() => preset(p)}>{p.label}</button>)}</div> : null}
             {mode === 'range' ? (
               <DayPicker
@@ -105,9 +113,9 @@ export function DateField({ mode = 'single', value, onChange, min, max, presets 
               />
             )}
             {timeZone ? <p className="kern-date-field__tz">{timeZone}</p> : null}
-          </Popover.Content>
-        </Popover.Portal>
-      </Popover.Root>
+          </Surface>
+        </Portal>
+      </Root>
     </div>
   )
 }

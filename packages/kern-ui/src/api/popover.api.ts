@@ -1,0 +1,20 @@
+export const api = {
+  props: [
+    { name: 'trigger', type: 'ReactElement', description: { zh: '触发器，需可接收 ref', en: 'Trigger element that forwards ref' } },
+    { name: 'label', type: 'string', description: { zh: '可访问名，必填', en: 'Accessible name, required' } },
+    { name: 'children', type: 'ReactNode', description: { zh: '面板内容', en: 'Panel content' } },
+    { name: 'side', type: "'top'|'bottom'|'start'|'end'", description: { zh: '优先方位', en: 'Preferred side' } },
+    { name: 'align', type: "'start'|'center'|'end'", description: { zh: '对齐', en: 'Alignment' } },
+    { name: 'sideOffset', type: 'number', description: { zh: '间距', en: 'Offset' } },
+    { name: 'collisionPadding', type: 'number', description: { zh: '碰撞留白', en: 'Collision padding' } },
+    { name: 'width', type: "'auto'|'anchor'", description: { zh: 'anchor 与触发器同宽', en: 'anchor matches trigger width' } },
+    { name: 'modal', type: 'boolean', description: { zh: '是否困住焦点', en: 'Trap focus' } },
+    { name: 'disabled', type: 'boolean', description: { zh: '禁用后不弹', en: 'Suppress while disabled' } },
+    { name: 'open', type: 'boolean', description: { zh: '受控开态', en: 'Controlled open' } },
+    { name: 'defaultOpen', type: 'boolean', description: { zh: '非受控初始开态', en: 'Uncontrolled initial open' } },
+    { name: 'onOpenChange', type: '(open:boolean)=>void', description: { zh: '开态回调', en: 'Open change callback' } },
+  ],
+  events: [],
+  slots: [],
+  methods: [],
+}

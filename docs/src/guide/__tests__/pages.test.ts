@@ -1,11 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { registry } from '@wavexzore/kern-ui/registry'
+import { PAGES } from '../../../scripts/counts'
 
 const guides = ['design-principles', 'tokens', 'typography-density', 'quick-start', 'forms', 'data-table', 'overlays-toast', 'accessibility', 'i18n', 'testing', 'contributing']
 
-test('46 documentation pages are routable and present', () => {
-  expect(registry.length + guides.length + 1).toBe(46)
+test(`${PAGES} documentation pages are routable and present`, () => {
+  expect(registry.length + guides.length + 1).toBe(PAGES)
   for (const entry of registry) expect(existsSync(`zh-CN/component/${entry.slug}.mdx`)).toBe(true)
   for (const guide of guides) expect(existsSync(`zh-CN/guide/${guide}.mdx`)).toBe(true)
 })

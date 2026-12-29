@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { registry } from '@wavexzore/kern-ui/registry'
+import { COMPONENTS } from '../../../scripts/counts'
 
 const KERN = '../packages/kern-ui'
 
@@ -14,7 +15,7 @@ const delegates: Record<string, string[]> = {
 }
 
 test('registry is complete and documented', () => {
-  expect(registry).toHaveLength(34)
+  expect(registry).toHaveLength(COMPONENTS)
   const slugs = new Set<string>()
   const index = readFileSync(`${KERN}/src/index.ts`, 'utf8')
   for (const e of registry) {

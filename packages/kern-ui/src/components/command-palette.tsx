@@ -2,6 +2,7 @@ import { Command } from 'cmdk'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useKern } from '../provider'
 import { Modal } from './modal'
+import { ensureOverlayRoot } from '../lib/overlay/overlay-root'
 
 export type PaletteItem = { id: string; label: string; group: string; keywords?: string[]; icon?: ReactNode; onSelect: () => void }
 export type CommandPaletteProps = { open: boolean; onOpenChange: (v: boolean) => void; items: PaletteItem[]; label: string; loading?: boolean; placeholder?: string; onSelect?: (item: PaletteItem) => void }

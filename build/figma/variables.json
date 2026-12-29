@@ -1,7 +1,7 @@
 {
   "note": "Figma Variables 导入清单，由 tokens/core.json 生成。变量名以 collection 名称为命名空间。",
   "generatedFrom": "tokens/core.json",
-  "count": 56,
+  "count": 58,
   "collections": [
     {
       "name": "Surface",
@@ -584,6 +584,28 @@
           "type": "STRING",
           "cssVar": "--shadow-float",
           "value": "0 12px 34px rgba(0,0,0,.08)"
+        }
+      ]
+    },
+    {
+      "name": "Z index",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "z-overlay-root",
+          "type": "FLOAT",
+          "cssVar": "--z-overlay-root",
+          "value": 1000,
+          "unit": "px"
+        },
+        {
+          "name": "z-toast",
+          "type": "FLOAT",
+          "cssVar": "--z-toast",
+          "value": 90,
+          "unit": "px"
         }
       ]
     },

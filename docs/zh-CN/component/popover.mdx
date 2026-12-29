@@ -1,0 +1,41 @@
+# 浮层
+
+锚定在触发器旁的面板，可放表单、说明和少量操作。
+
+## 何时使用
+
+- 就地编辑、就地筛选、需要停留在当前上下文的补充信息
+- 面板内需要焦点移动或包含按钮时
+
+不必使用：纯文字提示用 Tooltip；打断当前任务的大表单用 Modal 或 Drawer。
+
+## 基础用法
+
+点击打开，`label` 必填并成为面板的可访问名，Esc 关闭一层并把焦点还给触发器。
+
+<Demo id="basic" />
+
+## 变体
+
+`width="anchor"` 让面板与触发器同宽；`align="end"` 贴右对齐，适合行尾操作。
+
+<Demo id="variant" />
+
+## API
+
+<ApiTable slug="popover" />
+
+## 可访问性
+
+- role: `dialog`
+- keyboard: Tab, Shift+Tab, Esc
+- labels: label
+- 默认不困焦点；需要时传 `modal`，关闭后焦点回到触发器
+
+## Token
+
+只使用 `packages/kern-ui/src/styles/tokens.css`；不写 hex、不写内联颜色。面板取 `--card` 与 `--line-strong`。
+
+## 变更记录
+
+- 1.3.0: 首次发布，走 overlay 内核 popover 层。

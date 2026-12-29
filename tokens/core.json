@@ -67,6 +67,9 @@
     { "name": "--shadow-window", "group": "shape", "type": "shadow", "value": "0 24px 70px rgba(0,0,0,.08)" },
     { "name": "--shadow-float", "group": "shape", "type": "shadow", "value": "0 12px 34px rgba(0,0,0,.08)" },
 
+    { "name": "--z-overlay-root", "group": "z", "type": "dimension", "value": "1000" },
+    { "name": "--z-toast", "group": "z", "type": "dimension", "value": "90" },
+
     { "name": "--duration", "group": "motion", "type": "duration", "value": "140ms" },
     { "name": "--ease", "group": "motion", "type": "cubicBezier", "value": "cubic-bezier(.2,.7,.3,1)" }
   ]

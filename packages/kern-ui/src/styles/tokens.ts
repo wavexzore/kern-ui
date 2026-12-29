@@ -55,6 +55,8 @@ export const tokens = {
   "--shadow-savebar": "0 6px 24px rgba(0,0,0,.08)",
   "--shadow-window": "0 24px 70px rgba(0,0,0,.08)",
   "--shadow-float": "0 12px 34px rgba(0,0,0,.08)",
+  "--z-overlay-root": "1000",
+  "--z-toast": "90",
   "--duration": "140ms",
   "--ease": "cubic-bezier(.2,.7,.3,1)",
 } as const

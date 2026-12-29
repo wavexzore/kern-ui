@@ -1,0 +1,21 @@
+export const api = {
+  props: [
+    { name: 'trigger', type: 'ReactElement', description: { zh: '触发器，需可接收 ref', en: 'Trigger element that forwards ref' } },
+    { name: 'title', type: 'string', description: { zh: '确认标题，必填', en: 'Confirm title, required' } },
+    { name: 'description', type: 'string', description: { zh: '补充说明', en: 'Extra description' } },
+    { name: 'confirmText', type: 'string', description: { zh: '确认文案', en: 'Confirm label' } },
+    { name: 'cancelText', type: 'string', description: { zh: '取消文案', en: 'Cancel label' } },
+    { name: 'tone', type: "'default'|'danger'", description: { zh: 'danger 红色确认', en: 'danger uses red confirm' } },
+    { name: 'onConfirm', type: '()=>void|Promise<void>', description: { zh: '异步确认，抛错保留面板', en: 'Async confirm; errors keep the panel open' } },
+    { name: 'busy', type: 'boolean', description: { zh: '外部忙锁', en: 'External busy lock' } },
+    { name: 'disabled', type: 'boolean', description: { zh: '禁用后不弹', en: 'Suppress while disabled' } },
+    { name: 'side', type: "'top'|'bottom'|'start'|'end'", description: { zh: '优先方位', en: 'Preferred side' } },
+    { name: 'align', type: "'start'|'center'|'end'", description: { zh: '对齐', en: 'Alignment' } },
+    { name: 'open', type: 'boolean', description: { zh: '受控开态', en: 'Controlled open' } },
+    { name: 'defaultOpen', type: 'boolean', description: { zh: '非受控初始开态', en: 'Uncontrolled initial open' } },
+    { name: 'onOpenChange', type: '(open:boolean)=>void', description: { zh: '开态回调', en: 'Open change callback' } },
+  ],
+  events: [],
+  slots: [],
+  methods: [],
+}

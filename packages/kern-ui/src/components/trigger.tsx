@@ -25,7 +25,7 @@ export function Trigger({
   return (
     <Comp
       ref={ref}
-      type={asChild ? undefined : type}
+      type={type}
       className={cn('kern-trigger', className)}
       data-kern="trigger"
       data-variant={variant}
@@ -33,7 +33,8 @@ export function Trigger({
       data-emphasis={emphasis}
       data-icon-only={iconOnly ? '' : undefined}
       aria-busy={loading || undefined}
-      disabled={asChild ? undefined : disabled || loading}
+      disabled={disabled || loading || undefined}
+      aria-disabled={asChild && (disabled || loading) ? true : undefined}
       {...props}
     >
       {asChild ? children : <>{loading ? <span className="kern-spinner" aria-hidden="true" /> : icon}{children}</>}

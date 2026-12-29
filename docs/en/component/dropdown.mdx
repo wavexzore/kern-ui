@@ -1,0 +1,41 @@
+# Dropdown
+
+One trigger with a set of commands, keyboard first.
+
+## When to use
+
+- Row-end "more actions" and low-frequency toolbar commands
+- More than two commands, or commands that need grouping or a danger split
+
+Skip it for a single toggle (use Trigger) and for form input (use Popover).
+
+## Basic usage
+
+Opens on click or ↓ and focuses the first item; ↑↓ / Home / End skip disabled items, Enter fires once and restores focus, Esc never selects.
+
+<Demo id="basic" />
+
+## Variants
+
+Danger items get an automatic separator; disabled items explain themselves through `disabledReason`; `keepOpen` keeps the menu mounted after a select.
+
+<Demo id="variant" />
+
+## API
+
+<ApiTable slug="dropdown" />
+
+## Accessibility
+
+- role: `menu`
+- keyboard: Enter, Space, ↑↓, Home, End, Esc
+- labels: label
+- Every item carries `textValue` for exact typeahead; `visible:false` items neither render nor reserve space
+
+## Tokens
+
+Use only `packages/kern-ui/src/styles/tokens.css`; no hex, no inline colors. The menu scrolls inside itself instead of overflowing the viewport.
+
+## Changelog
+
+- 1.3.0: first release; the surface was extracted from RowActionMenu.

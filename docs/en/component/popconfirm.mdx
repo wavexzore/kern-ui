@@ -1,0 +1,41 @@
+# Popconfirm
+
+An anchored second confirmation, lighter than a Modal and closer to context than `confirm()`.
+
+## When to use
+
+- Destructive but narrow actions such as delete, disable or overwrite
+- Trigger and target sit on the same row or in the same local area
+
+Skip it when the user must fill something first (use Modal) or when you only report a result (use Toast).
+
+## Basic usage
+
+Opening focuses Cancel; Esc closes without confirming. `onConfirm` may be async — failures keep the panel and announce through `role=alert`.
+
+<Demo id="basic" />
+
+## Variants
+
+`tone="danger"` uses a red confirm key; `align="end"` pins to the row end; while `busy`, the confirm key loads, outside clicks are ignored and Esc still cancels.
+
+<Demo id="variant" />
+
+## API
+
+<ApiTable slug="popconfirm" />
+
+## Accessibility
+
+- role: `alertdialog`, `aria-modal=false`
+- keyboard: Tab, Shift+Tab, Esc
+- labels: title
+- Tab cycles inside the actions; the promise settles once, so a double click never re-invokes
+
+## Tokens
+
+Use only `packages/kern-ui/src/styles/tokens.css`; no hex, no inline colors. Error copy uses `--danger`.
+
+## Changelog
+
+- 1.3.0: first release, sharing `confirm-core` with `confirm()`.

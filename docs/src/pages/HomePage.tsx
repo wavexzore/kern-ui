@@ -11,7 +11,7 @@ export function HomePage() {
         <p className="kern-landing__eyebrow">KERN UI · 0.1.0</p>
         <h1>Kern UI</h1>
         <p className="kern-landing__lead">{zh ? '面向控制台的高密度 React 组件库。' : 'A dense React component library for consoles.'}</p>
-        <p className="kern-landing__sub">{zh ? '34 个组件 · 46 页文档 · 68 个可运行 demo · WCAG 2.2 AA。' : '34 components · 46 docs · 68 live demos · WCAG 2.2 AA.'}</p>
+        <p className="kern-landing__sub">{zh ? '58 个组件 · 70 页文档 · 117 个可运行 demo · WCAG 2.2 AA。' : '58 components · 70 docs · 117 live demos · WCAG 2.2 AA.'}</p>
         <div className="kern-landing__cta">
           <Trigger size="lg" asChild><Link to="/guide/quick-start">{zh ? '快速开始' : 'Get started'}<ArrowRight size={15} /></Link></Trigger>
           <Trigger size="lg" variant="default" asChild><Link to="/guide/components">{zh ? '浏览组件' : 'Browse components'}</Link></Trigger>

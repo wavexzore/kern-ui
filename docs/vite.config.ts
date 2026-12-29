@@ -5,10 +5,11 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import { defineConfig } from 'vitest/config'
+import type { PluginOption } from 'vite'
 
 export default defineConfig({
   plugins: [
-    { enforce: 'pre', ...mdx({ providerImportSource: '@mdx-js/react', jsxImportSource: 'react', remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'wrap' }]] }) },
+    { enforce: 'pre', ...mdx({ providerImportSource: '@mdx-js/react', jsxImportSource: 'react', remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'wrap' }]] }) } as PluginOption,
     react(),
   ],
   resolve: { alias: { '@': path.resolve(__dirname, 'src'), '@examples': path.resolve(__dirname, 'examples'), '@wavexzore/kern-ui': path.resolve(__dirname, '../packages/kern-ui/src') } },

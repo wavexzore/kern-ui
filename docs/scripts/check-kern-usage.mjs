@@ -32,7 +32,38 @@ const pageRules = [
   [/window\.confirm\(|window\.alert\(|[^.\w]alert\(/g, 'native confirm/alert'],
 ]
 const isPrimitiveLayer = (f) => f.startsWith('../packages/') || f.startsWith('src/guide/')
-const rulesFor = (f) => (isPrimitiveLayer(f) ? commonRules : [...commonRules, ...pageRules])
+// 浮层九件只许走内核；modal 额外保留 dialog 适配器入口。lib/overlay/adapters 自己不受限。
+const OVERLAY_SLUGS = ['tooltip', 'popover', 'dropdown', 'popconfirm', 'modal', 'combo-box', 'multi-combo-box', 'async-combo-box', 'date-field', 'row-action-menu']
+const OVERLAY_ALLOW = { modal: ['@radix-ui/react-dialog'] }
+// 非浮层原语按 slug 精确放行，避免把 Button 之类也拖进内核
+const PRIMITIVE_ALLOW = {
+  'check-box': ['@radix-ui/react-checkbox'],
+  'radio-group': ['@radix-ui/react-radio-group'],
+  'toggle-switch': ['@radix-ui/react-switch'],
+  'tab-set': ['@radix-ui/react-tabs'],
+  trigger: ['@radix-ui/react-slot'],
+}
+const slugOf = (f) => f.split('/').at(-1).replace(/\.tsx?$/, '')
+function overlayRules(f) {
+  if (f.includes('/lib/overlay/adapters/')) return []
+  const slug = slugOf(f)
+  const rules = []
+  if (OVERLAY_SLUGS.includes(slug)) {
+    const allowed = ['../lib/overlay', ...(OVERLAY_ALLOW[slug] ?? [])]
+    for (const m of readFileSync(f, 'utf8').matchAll(/from '(@radix-ui\/[^']+)'/g)) {
+      if (!allowed.some((a) => m[1].startsWith(a) || m[1] === a)) rules.push([new RegExp(`from '${m[1].replace('/', '\\/')}'`, 'g'), `overlay 私自 import ${m[1]}`])
+    }
+    rules.push([/createPortal/g, 'overlay 手写 createPortal'])
+    rules.push([/document\.addEventListener\((['"])(pointerdown|keydown)\1/g, 'overlay 手写全局监听'])
+    rules.push([/zIndex:\s*\d/g, 'overlay 字面 zIndex'])
+  } else if (PRIMITIVE_ALLOW[slug]) {
+    for (const m of readFileSync(f, 'utf8').matchAll(/from '(@radix-ui\/[^']+)'/g)) {
+      if (!PRIMITIVE_ALLOW[slug].includes(m[1])) rules.push([new RegExp(`from '${m[1].replace('/', '\\/')}'`, 'g'), `原语私自 import ${m[1]}`])
+    }
+  }
+  return rules
+}
+const rulesFor = (f) => (isPrimitiveLayer(f) ? [...commonRules, ...overlayRules(f)] : [...commonRules, ...pageRules])
 let errors = 0
 for (const f of selected) {
   const text = readFileSync(f, 'utf8')

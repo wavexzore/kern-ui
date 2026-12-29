@@ -1,0 +1,41 @@
+# Popover
+
+A panel anchored to its trigger for forms, explanations and a few actions.
+
+## When to use
+
+- In-place editing or filtering, or extra information that must keep the current context
+- The panel needs focus movement or contains buttons
+
+Skip it for plain text (use Tooltip) and for large forms that interrupt the task (use Modal or Drawer).
+
+## Basic usage
+
+Opens on click. `label` is required and becomes the accessible name; Esc closes one layer and returns focus to the trigger.
+
+<Demo id="basic" />
+
+## Variants
+
+`width="anchor"` matches the trigger width; `align="end"` pins to the end edge for row-end actions.
+
+<Demo id="variant" />
+
+## API
+
+<ApiTable slug="popover" />
+
+## Accessibility
+
+- role: `dialog`
+- keyboard: Tab, Shift+Tab, Esc
+- labels: label
+- Focus is not trapped by default; pass `modal` when needed and focus returns to the trigger on close
+
+## Tokens
+
+Use only `packages/kern-ui/src/styles/tokens.css`; no hex, no inline colors. The surface uses `--card` and `--line-strong`.
+
+## Changelog
+
+- 1.3.0: first release on the overlay popover tier.

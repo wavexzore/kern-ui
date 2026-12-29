@@ -5,13 +5,13 @@ export const CSS_OUT = 'packages/kern-ui/src/styles/tokens.css'
 export const TS_OUT = 'packages/kern-ui/src/styles/tokens.ts'
 export const FIGMA_OUT = 'build/figma/variables.json'
 
-const GROUPS = ['surface', 'line', 'ink', 'accent', 'signal', 'focus', 'font', 'fontSize', 'size', 'space', 'shape', 'motion']
+const GROUPS = ['surface', 'line', 'ink', 'accent', 'signal', 'focus', 'font', 'fontSize', 'size', 'space', 'shape', 'z', 'motion']
 const TYPES = ['color', 'fontFamily', 'dimension', 'shadow', 'duration', 'cubicBezier']
 
 const FIGMA_COLLECTION = {
   surface: 'Surface', line: 'Line', ink: 'Ink', accent: 'Accent', signal: 'Signal',
   focus: 'Focus', font: 'Font family', fontSize: 'Type scale', size: 'Size',
-  space: 'Space', shape: 'Shape', motion: 'Motion',
+  space: 'Space', shape: 'Shape', z: 'Z index', motion: 'Motion',
 }
 const FIGMA_TYPE = { color: 'COLOR', dimension: 'FLOAT', fontFamily: 'STRING', shadow: 'STRING', duration: 'STRING', cubicBezier: 'STRING' }
 

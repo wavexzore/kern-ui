@@ -1,6 +1,6 @@
 export type ComponentStatus = 'draft' | 'stable' | 'deprecated'
 export type TokenRef = `--${string}`
-export type StateId = 'default' | 'hover' | 'focus-visible' | 'active' | 'disabled' | 'loading' | 'invalid' | 'readonly' | 'open' | 'checked' | 'empty'
+export type StateId = 'default' | 'hover' | 'focus-visible' | 'active' | 'disabled' | 'loading' | 'invalid' | 'readonly' | 'open' | 'checked' | 'empty' | 'busy'
 export type StateContract = {
   id: StateId
   selectors: string[]            // 必须能在 kern.css 里原文命中；无样式差异时可空
@@ -45,6 +45,32 @@ import { api as api_empty_state } from './api/empty-state.api'
 import { api as api_skeleton } from './api/skeleton.api'
 import { api as api_inline_alert } from './api/inline-alert.api'
 import { api as api_modal } from './api/modal.api'
+import { api as api_tooltip } from './api/tooltip.api'
+import { api as api_popover } from './api/popover.api'
+import { api as api_dropdown } from './api/dropdown.api'
+import { api as api_popconfirm } from './api/popconfirm.api'
+import { api as api_progress } from './api/progress.api'
+import { api as api_loading } from './api/loading.api'
+import { api as api_divider } from './api/divider.api'
+import { api as api_badge } from './api/badge.api'
+import { api as api_avatar } from './api/avatar.api'
+import { api as api_timeline } from './api/timeline.api'
+import { api as api_input_number } from './api/input-number.api'
+import { api as api_slider } from './api/slider.api'
+import { api as api_breadcrumb } from './api/breadcrumb.api'
+import { api as api_steps } from './api/steps.api'
+import { api as api_menu } from './api/menu.api'
+import { api as api_collapse } from './api/collapse.api'
+import { api as api_watermark } from './api/watermark.api'
+import { api as api_carousel } from './api/carousel.api'
+import { api as api_drawer } from './api/drawer.api'
+import { api as api_tree } from './api/tree.api'
+import { api as api_tree_select } from './api/tree-select.api'
+import { api as api_cascader } from './api/cascader.api'
+import { api as api_time_picker } from './api/time-picker.api'
+import { api as api_date_time_picker } from './api/date-time-picker.api'
+
+
 import { api as api_toast } from './api/toast.api'
 import { api as api_tab_set } from './api/tab-set.api'
 import { api as api_command_palette } from './api/command-palette.api'
@@ -222,10 +248,180 @@ const baseRegistry: ComponentEntry[] = [
   {
     slug: 'modal', name: { zh: '模态框', en: 'Modal' }, kind: 'component',
     file: 'src/components/modal.tsx', category: 'overlay', interactive: true,
-    status: 'stable', since: '0.1.0', demos: ['basic', 'variant'],
+    status: 'stable', since: '0.1.0', demos: ['basic', 'variant', 'nested'],
     a11y: { role: 'dialog', keyboard: ["Tab", "Shift+Tab", "Esc"], labels: ["title"] },
     api: api_modal,
   },
+  {
+    slug: 'tooltip', name: { zh: '文字提示', en: 'Tooltip' }, kind: 'component',
+    file: 'src/components/tooltip.tsx', category: 'overlay', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'tooltip', keyboard: ["Esc"], labels: ["content"] },
+    api: api_tooltip,
+  },
+  {
+    slug: 'popover', name: { zh: '浮层', en: 'Popover' }, kind: 'component',
+    file: 'src/components/popover.tsx', category: 'overlay', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'dialog', keyboard: ["Tab", "Shift+Tab", "Esc"], labels: ["label"] },
+    api: api_popover,
+  },
+  {
+    slug: 'dropdown', name: { zh: '下拉菜单', en: 'Dropdown' }, kind: 'component',
+    file: 'src/components/dropdown.tsx', category: 'overlay', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'menu', keyboard: ["Enter", "Space", "↑↓", "Home", "End", "Esc"], labels: ["label"] },
+    api: api_dropdown,
+  },
+  {
+    slug: 'popconfirm', name: { zh: '气泡确认', en: 'Popconfirm' }, kind: 'component',
+    file: 'src/components/popconfirm.tsx', category: 'overlay', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'alertdialog', keyboard: ["Tab", "Shift+Tab", "Esc"], labels: ["title"] },
+    api: api_popconfirm,
+  },
+  {
+    slug: 'progress', name: { zh: '进度', en: 'Progress' }, kind: 'component',
+    file: 'src/components/progress.tsx', category: 'feedback', interactive: false,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'progressbar', keyboard: [], labels: ["label"] },
+    api: api_progress,
+  },
+  {
+    slug: 'loading', name: { zh: '加载', en: 'Loading' }, kind: 'component',
+    file: 'src/components/loading.tsx', category: 'feedback', interactive: false,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'status', keyboard: [], labels: ["label"] },
+    api: api_loading,
+  },
+  {
+    slug: 'divider', name: { zh: '分割线', en: 'Divider' }, kind: 'component',
+    file: 'src/components/divider.tsx', category: 'layout', interactive: false,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'separator', keyboard: [], labels: ["children"] },
+    api: api_divider,
+  },
+  {
+    slug: 'badge', name: { zh: '徽标', en: 'Badge' }, kind: 'component',
+    file: 'src/components/badge.tsx', category: 'data', interactive: false,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'status', keyboard: [], labels: ["label"] },
+    api: api_badge,
+  },
+  {
+    slug: 'avatar', name: { zh: '头像', en: 'Avatar' }, kind: 'component',
+    file: 'src/components/avatar.tsx', category: 'data', interactive: false,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'img', keyboard: [], labels: ["name"] },
+    api: api_avatar,
+  },
+  {
+    slug: 'timeline', name: { zh: '时间线', en: 'Timeline' }, kind: 'component',
+    file: 'src/components/timeline.tsx', category: 'feedback', interactive: false,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'list', keyboard: [], labels: ["label"] },
+    api: api_timeline,
+  },
+  {
+    slug: 'input-number', name: { zh: '数字输入', en: 'Input number' }, kind: 'component',
+    file: 'src/components/input-number.tsx', category: 'form', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'spinbutton', keyboard: ["↑", "↓", "Enter"], labels: ["label"] },
+    api: api_input_number,
+  },
+  {
+    slug: 'slider', name: { zh: '滑块', en: 'Slider' }, kind: 'component',
+    file: 'src/components/slider.tsx', category: 'form', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'slider', keyboard: ["←", "→", "Home", "End"], labels: ["label"] },
+    api: api_slider,
+  },
+  {
+    slug: 'breadcrumb', name: { zh: '面包屑', en: 'Breadcrumb' }, kind: 'component',
+    file: 'src/components/breadcrumb.tsx', category: 'navigation', interactive: false,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'navigation', keyboard: ["Tab"], labels: ["label"] },
+    api: api_breadcrumb,
+  },
+  {
+    slug: 'steps', name: { zh: '步骤条', en: 'Steps' }, kind: 'component',
+    file: 'src/components/steps.tsx', category: 'navigation', interactive: false,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'list', keyboard: ["Tab"], labels: ["label"] },
+    api: api_steps,
+  },
+  {
+    slug: 'menu', name: { zh: '侧边菜单', en: 'Menu' }, kind: 'component',
+    file: 'src/components/menu.tsx', category: 'navigation', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'navigation', keyboard: ["Tab", "Enter"], labels: ["label"] },
+    api: api_menu,
+  },
+  {
+    slug: 'collapse', name: { zh: '折叠面板', en: 'Collapse' }, kind: 'component',
+    file: 'src/components/collapse.tsx', category: 'layout', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'region', keyboard: ["Enter", "Space"], labels: ["label"] },
+    api: api_collapse,
+  },
+  {
+    slug: 'watermark', name: { zh: '水印', en: 'Watermark' }, kind: 'component',
+    file: 'src/components/watermark.tsx', category: 'layout', interactive: false,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'presentation', keyboard: [], labels: [] },
+    api: api_watermark,
+  },
+  {
+    slug: 'carousel', name: { zh: '轮播', en: 'Carousel' }, kind: 'component',
+    file: 'src/components/carousel.tsx', category: 'data', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'region', keyboard: ["Tab", "Enter"], labels: ["label"] },
+    api: api_carousel,
+  },
+  {
+    slug: 'drawer', name: { zh: '抽屉', en: 'Drawer' }, kind: 'component',
+    file: 'src/components/drawer.tsx', category: 'overlay', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'dialog', keyboard: ["Tab", "Shift+Tab", "Esc"], labels: ["title"] },
+    api: api_drawer,
+  },
+  {
+    slug: 'tree', name: { zh: '树', en: 'Tree' }, kind: 'component',
+    file: 'src/components/tree.tsx', category: 'data', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'tree', keyboard: ["Tab", "Enter", "Space"], labels: ["label"] },
+    api: api_tree,
+  },
+  {
+    slug: 'tree-select', name: { zh: '树选择', en: 'Tree select' }, kind: 'component',
+    file: 'src/components/tree-select.tsx', category: 'form', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'dialog', keyboard: ["Enter", "Esc"], labels: ["label"] },
+    api: api_tree_select,
+  },
+  {
+    slug: 'cascader', name: { zh: '级联选择', en: 'Cascader' }, kind: 'component',
+    file: 'src/components/cascader.tsx', category: 'form', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'dialog', keyboard: ["Enter", "Esc"], labels: ["label"] },
+    api: api_cascader,
+  },
+  {
+    slug: 'time-picker', name: { zh: '时间选择', en: 'Time picker' }, kind: 'component',
+    file: 'src/components/time-picker.tsx', category: 'form', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'listbox', keyboard: ["Enter", "Esc"], labels: ["label"] },
+    api: api_time_picker,
+  },
+  {
+    slug: 'date-time-picker', name: { zh: '日期时间', en: 'Date time picker' }, kind: 'component',
+    file: 'src/components/date-time-picker.tsx', category: 'form', interactive: true,
+    status: 'stable', since: '1.3.0', demos: ['basic', 'variant'],
+    a11y: { role: 'dialog', keyboard: ["Enter", "Esc"], labels: ["label"] },
+    api: api_date_time_picker,
+  },
+
+
   {
     slug: 'toast', name: { zh: '轻提示', en: 'Toast' }, kind: 'component',
     file: 'src/components/toast.tsx', category: 'feedback', interactive: true,

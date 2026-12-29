@@ -5,7 +5,7 @@
 **面向控制台的高密度 React 组件库。**
 瑞士网格、单层 1px 描边、零圆角、无阴影；色值全部来自 design tokens。
 
-[![CI](https://github.com/wavexzore/kern-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/wavexzore/kern-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/badge/npm-1.2.1-000000?logo=npm&logoColor=white)](https://github.com/wavexzore/kern-ui/pkgs/npm/kern-ui) [![components](https://img.shields.io/badge/components-34-000000)](docs/zh-CN/component) [![a11y](https://img.shields.io/badge/a11y-axe%20blocking-000000)](docs/e2e/a11y.spec.ts)
+[![CI](https://github.com/wavexzore/kern-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/wavexzore/kern-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/badge/npm-1.3.0-000000?logo=npm&logoColor=white)](https://github.com/wavexzore/kern-ui/pkgs/npm/kern-ui) [![components](https://img.shields.io/badge/components-58-000000)](docs/zh-CN/component) [![a11y](https://img.shields.io/badge/a11y-axe%20blocking-000000)](docs/e2e/a11y.spec.ts)
 
 [快速开始](#快速开始) · [组件一览](#组件一览) · [设计原则](#设计原则) · [命令](#命令)
 
@@ -61,7 +61,7 @@ export function Policies() {
 
 ## 组件一览
 
-34 个组件按角色分组，每个都有双语文档、可运行 demo、API 契约与可访问性验收。
+58 个组件按角色分组，每个都有双语文档、可运行 demo、API 契约与可访问性验收。
 
 | 分类 | 组件 |
 |---|---|

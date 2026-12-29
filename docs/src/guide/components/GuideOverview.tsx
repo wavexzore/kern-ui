@@ -33,7 +33,7 @@ export function GuideOverview() {
   return (
     <div className="kern-content kern-overview">
       <h1>{zh ? '组件总览' : 'Component overview'}</h1>
-      <p className="kern-overview__lead">{zh ? '34 个 P0 组件，按职责分组。每个组件都有双语文档、可运行 demo、API 契约与可访问性验收。' : '34 P0 components grouped by role, each with bilingual docs, live demos, API contracts, and a11y checks.'}</p>
+      <p className="kern-overview__lead">{zh ? '58 个 P0 组件，按职责分组。每个组件都有双语文档、可运行 demo、API 契约与可访问性验收。' : '58 P0 components grouped by role, each with bilingual docs, live demos, API contracts, and a11y checks.'}</p>
 
       <section className="kern-overview__guides">
         <h2>{zh ? '指南' : 'Guide'}</h2>
